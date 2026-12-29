@@ -13,12 +13,11 @@
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
         .fade-in { animation: fadeIn 0.4s ease-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-        .formula-box { font-family: 'Inter', system-ui, sans-serif; }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
-    <!-- ==================== PANTALLA DE SELECCIÓN DE ASIGNATURA ==================== -->
+    <!-- PANTALLA ASIGNATURA -->
     <div id="subjectScreen" class="min-h-screen flex flex-col">
         <header class="bg-gradient-to-r from-indigo-700 via-violet-600 to-indigo-800 text-white shadow-lg">
             <div class="max-w-5xl mx-auto px-4 py-6 text-center">
@@ -26,37 +25,30 @@
                 <p class="mt-2 text-indigo-100">Elige la asignatura para comenzar</p>
             </div>
         </header>
-
         <main class="flex-grow flex items-center justify-center px-4 py-12">
             <div class="max-w-4xl w-full grid grid-cols-1 md:grid-cols-2 gap-8">
                 <button onclick="selectSubject('bio')" class="group bg-white rounded-3xl shadow-lg border-2 border-transparent hover:border-emerald-400 p-8 text-left transition-all hover:shadow-xl hover:-translate-y-1">
-                    <div class="w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center mb-5 group-hover:bg-emerald-200 transition-colors">
-                        <svg class="w-9 h-9 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
-                        </svg>
+                    <div class="w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center mb-5">
+                        <svg class="w-9 h-9 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
                     </div>
                     <h2 class="text-2xl font-extrabold text-slate-900 mb-2">Biología</h2>
-                    <p class="text-slate-500 text-sm">UD1 Organización · UD2 Célula · UD3 Genética Mendeliana</p>
+                    <p class="text-slate-500 text-sm">UD1 · UD2 · UD3</p>
                     <div class="mt-6 text-emerald-600 font-semibold text-sm">Empezar →</div>
                 </button>
-
                 <button onclick="selectSubject('math')" class="group bg-white rounded-3xl shadow-lg border-2 border-transparent hover:border-indigo-400 p-8 text-left transition-all hover:shadow-xl hover:-translate-y-1">
-                    <div class="w-16 h-16 bg-indigo-100 rounded-2xl flex items-center justify-center mb-5 group-hover:bg-indigo-200 transition-colors">
-                        <svg class="w-9 h-9 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-                        </svg>
+                    <div class="w-16 h-16 bg-indigo-100 rounded-2xl flex items-center justify-center mb-5">
+                        <svg class="w-9 h-9 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                     </div>
                     <h2 class="text-2xl font-extrabold text-slate-900 mb-2">Matemáticas</h2>
-                    <p class="text-slate-500 text-sm">Álgebra · Funciones · Geometría · Probabilidad</p>
+                    <p class="text-slate-500 text-sm">Geometría · Áreas · Volúmenes · Pitágoras</p>
                     <div class="mt-6 text-indigo-600 font-semibold text-sm">Empezar →</div>
                 </button>
             </div>
         </main>
-
         <div class="max-w-4xl mx-auto w-full px-4 pb-10">
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
                 <div class="flex items-center justify-between mb-3">
-                    <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wide">Historial reciente (este dispositivo)</h3>
+                    <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wide">Historial reciente</h3>
                     <button onclick="clearHistory()" class="text-xs text-rose-500 hover:text-rose-700 font-medium">Borrar historial</button>
                 </div>
                 <div id="historyList" class="text-sm text-slate-600 space-y-1 max-h-40 overflow-y-auto custom-scrollbar"></div>
@@ -64,12 +56,24 @@
         </div>
     </div>
 
-    <!-- ==================== PANTALLA DE DIFICULTAD ==================== -->
+    <!-- PANTALLA EN OBRAS (BIOLOGÍA) -->
+    <div id="bioUnderConstruction" class="hidden min-h-screen flex flex-col items-center justify-center bg-slate-50 px-4">
+        <div class="bg-white rounded-3xl shadow-xl border border-slate-200 p-10 max-w-lg text-center">
+            <div class="text-6xl mb-6">🚧</div>
+            <h2 class="text-2xl font-extrabold text-slate-900 mb-3">Biología – En obras</h2>
+            <p class="text-slate-600 mb-6">Estoy trabajando en el contenido de Biología.<br>Vuelve pronto, ¡estará listo muy pronto!</p>
+            <button onclick="backToSubjectFromBio()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3 rounded-xl">
+                ← Volver al inicio
+            </button>
+        </div>
+    </div>
+
+    <!-- PANTALLA DIFICULTAD (solo Matemáticas) -->
     <div id="difficultyScreen" class="hidden min-h-screen flex flex-col">
         <header class="bg-gradient-to-r from-slate-800 to-slate-900 text-white shadow-lg">
             <div class="max-w-4xl mx-auto px-4 py-5 flex items-center justify-between">
                 <button onclick="backToSubject()" class="text-sm font-medium text-slate-300 hover:text-white">← Volver</button>
-                <h1 id="diffTitle" class="text-xl font-bold">Selecciona dificultad</h1>
+                <h1 class="text-xl font-bold">Matemáticas – Elige dificultad</h1>
                 <div class="w-16"></div>
             </div>
         </header>
@@ -78,39 +82,32 @@
                 <button onclick="startExam('easy')" class="bg-white rounded-2xl shadow-md border-2 border-transparent hover:border-emerald-400 p-6 text-center transition-all hover:shadow-lg hover:-translate-y-1">
                     <div class="text-4xl mb-3">🌱</div>
                     <h3 class="text-xl font-extrabold text-slate-900">Fácil</h3>
-                    <p class="text-sm text-slate-500 mt-2">Preguntas básicas. Incluye apuntes de fórmulas (Matemáticas).</p>
+                    <p class="text-sm text-slate-500 mt-2">Fórmulas básicas + apuntes</p>
                 </button>
                 <button onclick="startExam('medium')" class="bg-white rounded-2xl shadow-md border-2 border-transparent hover:border-amber-400 p-6 text-center transition-all hover:shadow-lg hover:-translate-y-1">
                     <div class="text-4xl mb-3">⚖️</div>
                     <h3 class="text-xl font-extrabold text-slate-900">Medio</h3>
-                    <p class="text-sm text-slate-500 mt-2">Nivel estándar de examen.</p>
+                    <p class="text-sm text-slate-500 mt-2">Cálculos con varios pasos</p>
                 </button>
                 <button onclick="startExam('hard')" class="bg-white rounded-2xl shadow-md border-2 border-transparent hover:border-rose-400 p-6 text-center transition-all hover:shadow-lg hover:-translate-y-1">
                     <div class="text-4xl mb-3">🔥</div>
                     <h3 class="text-xl font-extrabold text-slate-900">Difícil</h3>
-                    <p class="text-sm text-slate-500 mt-2">Preguntas y problemas más elaborados.</p>
+                    <p class="text-sm text-slate-500 mt-2">Problemas más elaborados</p>
                 </button>
             </div>
         </main>
     </div>
 
-    <!-- ==================== PANTALLA DEL EXAMEN ==================== -->
+    <!-- PANTALLA EXAMEN -->
     <div id="examScreen" class="hidden min-h-screen flex flex-col">
         <header class="bg-gradient-to-r from-teal-700 via-emerald-600 to-teal-800 text-white shadow-lg sticky top-0 z-50">
             <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
-                <div class="flex items-center space-x-3">
-                    <div class="bg-white/20 p-2.5 rounded-xl backdrop-blur-md">
-                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h1 id="examTitle" class="text-xl md:text-2xl font-extrabold tracking-tight">Examen</h1>
-                        <p id="examSubtitle" class="text-xs md:text-sm text-emerald-100 font-medium"></p>
-                    </div>
+                <div>
+                    <h1 id="examTitle" class="text-xl md:text-2xl font-extrabold">Examen de Matemáticas</h1>
+                    <p id="examSubtitle" class="text-xs md:text-sm text-emerald-100 font-medium"></p>
                 </div>
                 <div class="flex items-center space-x-3">
-                    <div id="timerDisplay" class="bg-slate-900/60 text-emerald-300 font-mono text-sm px-3 py-1.5 rounded-lg border border-emerald-500/30 flex items-center space-x-2">
+                    <div class="bg-slate-900/60 text-emerald-300 font-mono text-sm px-3 py-1.5 rounded-lg border border-emerald-500/30 flex items-center space-x-2">
                         <svg class="w-4 h-4 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         <span id="timeRemaining">50:00</span>
                     </div>
@@ -121,29 +118,21 @@
 
         <main class="max-w-6xl mx-auto px-4 py-6 flex-grow w-full">
 
-            <!-- ===== RECUADRO DE APUNTES (solo Matemáticas Fácil) ===== -->
+            <!-- RECUADRO APUNTES (solo Fácil) -->
             <div id="formulaBox" class="hidden mb-6 fade-in">
-                <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-5 shadow-sm formula-box">
+                <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-5 shadow-sm">
                     <div class="flex items-center gap-2 mb-4">
                         <span class="bg-indigo-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">APUNTES</span>
                         <h3 class="font-extrabold text-indigo-900 text-lg">Fórmulas de Geometría (Fácil)</h3>
                     </div>
-
-                    <!-- Pitágoras -->
                     <div class="bg-white rounded-xl p-4 mb-4 border border-indigo-100">
                         <h4 class="font-bold text-indigo-800 mb-2">Teorema de Pitágoras</h4>
                         <p class="text-sm text-slate-700 mb-1">Solo en <strong>triángulos rectángulos</strong>.</p>
-                        <ul class="text-sm text-slate-700 space-y-1 ml-1">
-                            <li><strong>Hipotenusa</strong> (lado largo, enfrente del 90°):  
-                                <code class="bg-slate-100 px-1.5 py-0.5 rounded">a = √(b² + c²)</code>
-                            </li>
-                            <li><strong>Cateto</strong> (lado corto, pegado al 90°):  
-                                <code class="bg-slate-100 px-1.5 py-0.5 rounded">b = √(a² − c²)</code>
-                            </li>
+                        <ul class="text-sm text-slate-700 space-y-1">
+                            <li><strong>Hipotenusa</strong> (lado largo, enfrente del 90°): <code class="bg-slate-100 px-1.5 py-0.5 rounded">a = √(b² + c²)</code></li>
+                            <li><strong>Cateto</strong> (lado corto, pegado al 90°): <code class="bg-slate-100 px-1.5 py-0.5 rounded">b = √(a² − c²)</code></li>
                         </ul>
                     </div>
-
-                    <!-- Áreas y Volúmenes -->
                     <div class="overflow-x-auto">
                         <table class="w-full text-sm border-collapse">
                             <thead>
@@ -153,85 +142,26 @@
                                     <th class="text-left p-2.5 rounded-tr-lg font-bold">Volumen</th>
                                 </tr>
                             </thead>
-                            <tbody class="bg-white">
-                                <tr class="border-b border-indigo-50">
-                                    <td class="p-2.5 font-medium">Cuadrado</td>
-                                    <td class="p-2.5">lado × lado (lado²)</td>
-                                    <td class="p-2.5 text-slate-400">—</td>
-                                </tr>
-                                <tr class="border-b border-indigo-50">
-                                    <td class="p-2.5 font-medium">Rectángulo</td>
-                                    <td class="p-2.5">base × altura</td>
-                                    <td class="p-2.5 text-slate-400">—</td>
-                                </tr>
-                                <tr class="border-b border-indigo-50">
-                                    <td class="p-2.5 font-medium">Triángulo</td>
-                                    <td class="p-2.5">(base × altura) / 2</td>
-                                    <td class="p-2.5 text-slate-400">—</td>
-                                </tr>
-                                <tr class="border-b border-indigo-50">
-                                    <td class="p-2.5 font-medium">Romboide</td>
-                                    <td class="p-2.5">base × altura</td>
-                                    <td class="p-2.5 text-slate-400">—</td>
-                                </tr>
-                                <tr class="border-b border-indigo-50">
-                                    <td class="p-2.5 font-medium">Rombo</td>
-                                    <td class="p-2.5">(Diagonal mayor × Diagonal menor) / 2</td>
-                                    <td class="p-2.5 text-slate-400">—</td>
-                                </tr>
-                                <tr class="border-b border-indigo-50">
-                                    <td class="p-2.5 font-medium">Trapecio</td>
-                                    <td class="p-2.5">((Base mayor + Base menor) × altura) / 2</td>
-                                    <td class="p-2.5 text-slate-400">—</td>
-                                </tr>
-                                <tr class="border-b border-indigo-50">
-                                    <td class="p-2.5 font-medium">Polígono regular</td>
-                                    <td class="p-2.5">(Perímetro × apotema) / 2</td>
-                                    <td class="p-2.5 text-slate-400">—</td>
-                                </tr>
-                                <tr class="border-b border-indigo-50 bg-slate-50">
-                                    <td colspan="3" class="p-2.5 text-xs text-slate-600">
-                                        * Perímetro = suma de todos los lados exteriores<br>
-                                        * En un hexágono regular: <strong>Radio = Lado</strong> (siempre)
-                                    </td>
-                                </tr>
-                                <tr class="border-b border-indigo-50">
-                                    <td class="p-2.5 font-medium">Circunferencia (perímetro)</td>
-                                    <td class="p-2.5">2 × π × radio</td>
-                                    <td class="p-2.5 text-slate-400">—</td>
-                                </tr>
-                                <tr class="border-b border-indigo-50">
-                                    <td class="p-2.5 font-medium">Círculo (superficie)</td>
-                                    <td class="p-2.5">π × radio²</td>
-                                    <td class="p-2.5 text-slate-400">—</td>
-                                </tr>
-                                <tr class="border-b border-indigo-50">
-                                    <td class="p-2.5 font-medium">Prisma</td>
-                                    <td class="p-2.5">2 × Área base + Área lateral</td>
-                                    <td class="p-2.5">Área base × altura</td>
-                                </tr>
-                                <tr class="border-b border-indigo-50">
-                                    <td class="p-2.5 font-medium">Pirámide</td>
-                                    <td class="p-2.5">Área base + Área lateral</td>
-                                    <td class="p-2.5">(Área base × altura) / 3</td>
-                                </tr>
-                                <tr class="border-b border-indigo-50">
-                                    <td class="p-2.5 font-medium">Cilindro</td>
-                                    <td class="p-2.5">2πr × h + 2πr²</td>
-                                    <td class="p-2.5">π × radio² × altura</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-2.5 font-medium">Cono</td>
-                                    <td class="p-2.5">π × radio × generatriz + π × radio²</td>
-                                    <td class="p-2.5">(π × radio² × altura) / 3</td>
-                                </tr>
+                            <tbody class="bg-white text-slate-700">
+                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Cuadrado</td><td class="p-2.5">lado²</td><td class="p-2.5 text-slate-400">—</td></tr>
+                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Rectángulo</td><td class="p-2.5">base × altura</td><td class="p-2.5 text-slate-400">—</td></tr>
+                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Triángulo</td><td class="p-2.5">(base × altura)/2</td><td class="p-2.5 text-slate-400">—</td></tr>
+                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Rombo / Romboide</td><td class="p-2.5">(D×d)/2  ó  base×altura</td><td class="p-2.5 text-slate-400">—</td></tr>
+                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Trapecio</td><td class="p-2.5">((B+b)×h)/2</td><td class="p-2.5 text-slate-400">—</td></tr>
+                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Polígono regular</td><td class="p-2.5">(Perímetro × apotema)/2</td><td class="p-2.5 text-slate-400">—</td></tr>
+                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Circunferencia</td><td class="p-2.5">2πr</td><td class="p-2.5 text-slate-400">—</td></tr>
+                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Círculo</td><td class="p-2.5">πr²</td><td class="p-2.5 text-slate-400">—</td></tr>
+                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Prisma</td><td class="p-2.5">2·Ab + Al</td><td class="p-2.5">Ab × h</td></tr>
+                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Pirámide</td><td class="p-2.5">Ab + Al</td><td class="p-2.5">(Ab × h)/3</td></tr>
+                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Cilindro</td><td class="p-2.5">2πrh + 2πr²</td><td class="p-2.5">πr²h</td></tr>
+                                <tr><td class="p-2.5 font-medium">Cono</td><td class="p-2.5">πrg + πr²</td><td class="p-2.5">(πr²h)/3</td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
             </div>
 
-            <!-- Results Banner -->
+            <!-- RESULTS -->
             <div id="resultsBanner" class="hidden bg-white p-6 rounded-2xl shadow-lg border border-slate-200 mb-6 fade-in">
                 <div class="flex flex-col md:flex-row items-center justify-between gap-6">
                     <div>
@@ -243,503 +173,412 @@
                         <p id="gradeFeedback" class="text-sm font-medium mt-1 text-slate-600"></p>
                     </div>
                     <div class="grid grid-cols-2 gap-3 w-full md:w-auto text-center text-xs">
-                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
-                            <span class="block text-slate-400 font-semibold">Test A</span>
-                            <span id="scoreTestA" class="font-extrabold text-slate-800 text-sm">0 / 2.0</span>
-                        </div>
-                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
-                            <span class="block text-slate-400 font-semibold">Test B</span>
-                            <span id="scoreTestB" class="font-extrabold text-slate-800 text-sm">0 / 2.0</span>
-                        </div>
-                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
-                            <span class="block text-slate-400 font-semibold">Preg. Cortas</span>
-                            <span id="scoreShort" class="font-extrabold text-slate-800 text-sm">0 / 3.6</span>
-                        </div>
-                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
-                            <span class="block text-slate-400 font-semibold">Problemas</span>
-                            <span id="scoreProblems" class="font-extrabold text-slate-800 text-sm">0 / 2.4</span>
-                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border"><span class="block text-slate-400 font-semibold">Test A</span><span id="scoreTestA" class="font-extrabold text-sm">0 / 2.0</span></div>
+                        <div class="bg-slate-50 p-3 rounded-xl border"><span class="block text-slate-400 font-semibold">Test B</span><span id="scoreTestB" class="font-extrabold text-sm">0 / 2.0</span></div>
+                        <div class="bg-slate-50 p-3 rounded-xl border"><span class="block text-slate-400 font-semibold">Cortas</span><span id="scoreShort" class="font-extrabold text-sm">0 / 3.6</span></div>
+                        <div class="bg-slate-50 p-3 rounded-xl border"><span class="block text-slate-400 font-semibold">Problemas</span><span id="scoreProblems" class="font-extrabold text-sm">0 / 2.4</span></div>
                     </div>
                 </div>
                 <div class="mt-5 flex flex-wrap gap-3">
-                    <button onclick="saveAndReturnHome()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-5 py-2.5 rounded-xl">Guardar y volver al inicio</button>
-                    <button onclick="startExam(currentDifficulty)" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm px-5 py-2.5 rounded-xl">Repetir misma dificultad</button>
+                    <button onclick="saveAndReturnHome()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-5 py-2.5 rounded-xl">Guardar y volver</button>
+                    <button onclick="startExam(currentDifficulty)" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm px-5 py-2.5 rounded-xl">Repetir</button>
                 </div>
             </div>
 
             <form id="examForm" onsubmit="event.preventDefault(); evaluateExam();" class="space-y-6">
-                <!-- Parte I -->
                 <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
                     <div class="border-b border-slate-100 pb-4 mb-6 flex justify-between items-center">
-                        <div>
-                            <span class="text-xs font-bold text-emerald-600 tracking-wider uppercase">Parte I</span>
-                            <h2 class="text-lg font-extrabold text-slate-900">Test A (2.0 Puntos)</h2>
-                        </div>
-                        <span class="text-xs font-medium text-slate-400">5 Preguntas (0.4 pt c/u)</span>
+                        <div><span class="text-xs font-bold text-emerald-600 uppercase">Parte I</span><h2 class="text-lg font-extrabold">Test A (2.0 pts)</h2></div>
+                        <span class="text-xs text-slate-400">5 preguntas × 0.4</span>
                     </div>
                     <div id="testAContainer" class="space-y-6"></div>
                 </div>
-
-                <!-- Parte II -->
                 <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
                     <div class="border-b border-slate-100 pb-4 mb-6 flex justify-between items-center">
-                        <div>
-                            <span class="text-xs font-bold text-emerald-600 tracking-wider uppercase">Parte II</span>
-                            <h2 class="text-lg font-extrabold text-slate-900">Test B (2.0 Puntos)</h2>
-                        </div>
-                        <span class="text-xs font-medium text-slate-400">5 Preguntas (0.4 pt c/u)</span>
+                        <div><span class="text-xs font-bold text-emerald-600 uppercase">Parte II</span><h2 class="text-lg font-extrabold">Test B (2.0 pts)</h2></div>
+                        <span class="text-xs text-slate-400">5 preguntas × 0.4</span>
                     </div>
                     <div id="testBContainer" class="space-y-6"></div>
                 </div>
-
-                <!-- Parte III -->
                 <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
                     <div class="border-b border-slate-100 pb-4 mb-6 flex justify-between items-center">
-                        <div>
-                            <span class="text-xs font-bold text-emerald-600 tracking-wider uppercase">Parte III</span>
-                            <h2 class="text-lg font-extrabold text-slate-900">Preguntas de Desarrollo Corto (3.6 Puntos)</h2>
-                        </div>
-                        <span class="text-xs font-medium text-slate-400">3 Cuestiones (1.2 pts c/u)</span>
+                        <div><span class="text-xs font-bold text-emerald-600 uppercase">Parte III</span><h2 class="text-lg font-extrabold">Preguntas cortas (3.6 pts)</h2></div>
+                        <span class="text-xs text-slate-400">3 × 1.2</span>
                     </div>
                     <div id="shortQuestionsContainer" class="space-y-6"></div>
                 </div>
-
-                <!-- Parte IV -->
                 <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
                     <div class="border-b border-slate-100 pb-4 mb-6 flex justify-between items-center">
-                        <div>
-                            <span class="text-xs font-bold text-emerald-600 tracking-wider uppercase">Parte IV</span>
-                            <h2 class="text-lg font-extrabold text-slate-900">Problemas (2.4 Puntos)</h2>
-                        </div>
-                        <span class="text-xs font-medium text-slate-400">2 Problemas (1.2 pts c/u)</span>
+                        <div><span class="text-xs font-bold text-emerald-600 uppercase">Parte IV</span><h2 class="text-lg font-extrabold">Problemas (2.4 pts)</h2></div>
+                        <span class="text-xs text-slate-400">2 × 1.2</span>
                     </div>
                     <div id="problemsContainer" class="space-y-8"></div>
                 </div>
-
                 <div class="flex justify-end pt-4 pb-12">
-                    <button id="submitBtn" type="submit" class="w-full md:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all transform active:scale-95 flex items-center justify-center space-x-2">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        <span>Finalizar Examen y Corregir</span>
+                    <button type="submit" class="w-full md:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base px-8 py-4 rounded-xl shadow-lg flex items-center justify-center space-x-2">
+                        <span>Finalizar y Corregir</span>
                     </button>
                 </div>
             </form>
         </main>
     </div>
 
-    <script>
-        // ==================== ESTADO GLOBAL ====================
-        let currentSubject = null;
-        let currentDifficulty = null;
-        let activeExamData = { testA: [], testB: [], short: [], problems: [] };
-        let timerInterval = null;
-        let secondsRemaining = 50 * 60;
-        let usedIds = new Set();
+<script>
+// ==================== ESTADO ====================
+let currentSubject = null;
+let currentDifficulty = null;
+let activeExamData = { testA: [], testB: [], short: [], problems: [] };
+let timerInterval = null;
+let secondsRemaining = 50 * 60;
+let usedIds = new Set();
 
-        // ---------- BIOLOGÍA (igual que antes) ----------
-        const bioTestA = [
-            { id: "bta1", difficulty: "easy", question: "¿Qué biomoléculas son inorgánicas y están presentes en los seres vivos?", options: ["Glúcidos y Lípidos", "Proteínas y Ácidos nucleicos", "Agua y Sales minerales", "Vitaminas y Enzimas"], correctText: "Agua y Sales minerales", explanation: "El agua y las sales minerales son biomoléculas inorgánicas." },
-            { id: "bta2", difficulty: "easy", question: "¿A qué nivel de organización pertenece un glóbulo rojo?", options: ["Nivel de Molécula", "Nivel Celular", "Nivel de Tejido", "Nivel de Órgano"], correctText: "Nivel Celular", explanation: "El eritrocito es una célula especializada." },
-            { id: "bta3", difficulty: "easy", question: "¿Cuál es la función principal de las mitocondrias?", options: ["Síntesis de proteínas", "Almacenar material genético", "Respiración celular para obtener ATP", "Fotosíntesis"], correctText: "Respiración celular para obtener ATP", explanation: "Las mitocondrias realizan la respiración celular aeróbica." },
-            { id: "bta4", difficulty: "easy", question: "¿Qué estructura es exclusiva de las células vegetales?", options: ["Mitocondrias", "Pared celular de celulosa y cloroplastos", "Centrosoma", "Membrana plasmática"], correctText: "Pared celular de celulosa y cloroplastos", explanation: "Las células vegetales poseen pared de celulosa y cloroplastos." },
-            { id: "bta5", difficulty: "medium", question: "Según la Teoría Celular, se establece que:", options: ["Toda célula procede de generación espontánea", "La célula es la unidad estructural, funcional y de origen de todos los seres vivos", "Solo los animales están formados por células", "Las procariotas tienen núcleo definido"], correctText: "La célula es la unidad estructural, funcional y de origen de todos los seres vivos", explanation: "La Teoría Celular postula la célula como unidad anatómica, fisiológica y vital." },
-            { id: "bta6", difficulty: "medium", question: "¿Qué aparatos colaboran directamente en la función de nutrición humana?", options: ["Locomotor y Nervioso", "Digestivo, Respiratorio, Circulatorio y Excretor", "Endocrino y Reproductor", "Solo el Digestivo"], correctText: "Digestivo, Respiratorio, Circulatorio y Excretor", explanation: "La nutrición integra estos cuatro aparatos." },
-            { id: "bta7", difficulty: "medium", question: "¿En qué estado se encuentra el ADN durante la interfase?", options: ["Condensado en cromosomas", "Descondensado formando cromatina", "Dividido en diploides e haploides", "Empaquetado en centriolos"], correctText: "Descondensado formando cromatina", explanation: "En interfase el ADN está como cromatina." },
-            { id: "bta8", difficulty: "hard", question: "¿Cómo ocurre la citocinesis en células vegetales?", options: ["Por estrangulamiento de un anillo contráctil", "Por formación del fragmoplasto (tabique de vesículas del Golgi)", "No ocurre citocinesis", "Por gemación nuclear"], correctText: "Por formación del fragmoplasto (tabique de vesículas del Golgi)", explanation: "La rigidez de la pared obliga a formar un tabique interior." },
-            { id: "bta9", difficulty: "hard", question: "¿Cuál es la importancia biológica fundamental de la meiosis?", options: ["Mantener el número diploide", "Producir células idénticas", "Reducir a haploides y aportar variabilidad genética", "Formar la pared celular"], correctText: "Reducir a haploides y aportar variabilidad genética", explanation: "Reduce la dotación cromosómica y genera diversidad." },
-            { id: "bta10", difficulty: "hard", question: "¿Qué diferencia principal existe entre células procariotas y eucariotas?", options: ["Las procariotas tienen mitocondrias", "Las procariotas carecen de núcleo delimitado por membrana", "Las eucariotas no tienen ribosomas", "Las procariotas son siempre pluricelulares"], correctText: "Las procariotas carecen de núcleo delimitado por membrana", explanation: "El ADN procariota está en el nucleoide sin envoltura nuclear." }
-        ];
+// ==================== BANCOS MATEMÁTICAS ====================
+// Test A (opción múltiple) – Fácil / Medio / Difícil
+const mathTestA = [
+    // Fácil
+    { id:"mta1", difficulty:"easy", question:"Calcula la hipotenusa de un triángulo rectángulo cuyos catetos miden 6 cm y 8 cm.", options:["10 cm","12 cm","14 cm","9 cm"], correctText:"10 cm", explanation:"√(6²+8²)=√(36+64)=√100=10 cm" },
+    { id:"mta2", difficulty:"easy", question:"Área de un trapecio con bases 20 m y 12 m y altura 8 m:", options:["128 m²","160 m²","96 m²","256 m²"], correctText:"128 m²", explanation:"((20+12)×8)/2 = 128 m²" },
+    { id:"mta3", difficulty:"easy", question:"Área de una mesa redonda de diámetro 1,4 m (π=3,14):", options:["1,5386 m²","4,84 m²","2,2 m²","0,77 m²"], correctText:"1,5386 m²", explanation:"r=0,7 → πr²=3,14×0,49=1,5386 m²" },
+    { id:"mta4", difficulty:"easy", question:"Si el área de un cubo es 384 cm², ¿cuánto mide la arista?", options:["8 cm","6 cm","10 cm","12 cm"], correctText:"8 cm", explanation:"6a²=384 → a²=64 → a=8 cm" },
+    { id:"mta5", difficulty:"easy", question:"Una escalera de 5 m está apoyada en una pared. El pie está a 3 m de la pared. ¿A qué altura llega?", options:["4 m","3 m","5 m","6 m"], correctText:"4 m", explanation:"√(5²−3²)=√(25−9)=√16=4 m" },
+    // Medio
+    { id:"mta6", difficulty:"medium", question:"Área de un triángulo isósceles de lados iguales 10 cm y base 12 cm:", options:["48 cm²","60 cm²","36 cm²","80 cm²"], correctText:"48 cm²", explanation:"Altura=√(10²−6²)=8 → Área=(12×8)/2=48" },
+    { id:"mta7", difficulty:"medium", question:"Diagonales de un rombo 16 cm y 12 cm. ¿Área?", options:["96 cm²","192 cm²","48 cm²","112 cm²"], correctText:"96 cm²", explanation:"(16×12)/2=96 cm²" },
+    { id:"mta8", difficulty:"medium", question:"Diagonal de una pantalla rectangular 100 cm, base 80 cm. ¿Área?", options:["4800 cm²","6000 cm²","4000 cm²","8000 cm²"], correctText:"4800 cm²", explanation:"Altura=√(100²−80²)=60 → 80×60=4800" },
+    // Difícil
+    { id:"mta9", difficulty:"hard", question:"Un cilindro tiene altura = 4×radio. Área lateral = 72π cm². ¿Radio?", options:["3 cm","4 cm","6 cm","2 cm"], correctText:"3 cm", explanation:"2πrh=72π → 2r·4r=72 → 8r²=72 → r²=9 → r=3" },
+    { id:"mta10", difficulty:"hard", question:"Cono de generatriz 17 cm y área lateral 136π cm². ¿Radio de la base?", options:["8 cm","10 cm","6 cm","4 cm"], correctText:"8 cm", explanation:"πrg=136π → r·17=136 → r=8 cm" }
+];
 
-        const bioTestB = [
-            { id: "btb1", difficulty: "easy", question: "¿Qué postula la 1ª Ley de Mendel?", options: ["Los caracteres se separan en F2 en 3:1", "Al cruzar dos razas puras, todos los F1 son idénticos", "Los alelos se mezclan en F2", "Cada gen se hereda de forma independiente"], correctText: "Al cruzar dos razas puras, todos los F1 son idénticos", explanation: "Cruce AA × aa → 100 % Aa." },
-            { id: "btb2", difficulty: "easy", question: "Un individuo con dos alelos idénticos (AA o aa) se denomina:", options: ["Heterocigótico", "Homocigótico o raza pura", "Cromosoma homólogo", "Fenotípicamente incompleto"], correctText: "Homocigótico o raza pura", explanation: "Homocigoto = alelos iguales." },
-            { id: "btb3", difficulty: "easy", question: "Si el alelo A (amarillo) domina sobre a (verde), ¿qué genotipo tiene una semilla verde?", options: ["AA", "Aa", "aa", "Puede ser Aa o aa"], correctText: "aa", explanation: "El fenotipo recesivo exige genotipo homocigoto recesivo." },
-            { id: "btb4", difficulty: "medium", question: "Al cruzar Aa × Aa con dominancia completa, proporción fenotípica F2:", options: ["100 % recesivos", "50 % dominantes y 50 % recesivos", "75 % dominante y 25 % recesivo (3:1)", "25-50-25 intermedios"], correctText: "75 % dominante y 25 % recesivo (3:1)", explanation: "1 AA : 2 Aa : 1 aa → 3:1 fenotípico." },
-            { id: "btb5", difficulty: "medium", question: "En herencia intermedia, RR (roja) × BB (blanca) produce:", options: ["Todas rojas", "Fenotipo intermedio (rosas) en heterocigotos", "50 % rojas y 50 % blancas", "Manchas rojas y blancas"], correctText: "Fenotipo intermedio (rosas) en heterocigotos", explanation: "Ningún alelo domina → fenotipo intermedio." },
-            { id: "btb6", difficulty: "medium", question: "¿Qué es el genotipo?", options: ["Rasgos observables", "Conjunto de alelos que posee el organismo", "Número de células diploides", "Fase de la mitosis"], correctText: "Conjunto de alelos que posee el organismo", explanation: "Genotipo = configuración genética; fenotipo = manifestación." },
-            { id: "btb7", difficulty: "hard", question: "¿En qué consiste la codominancia?", options: ["Un alelo enmascara al otro", "Ambos alelos se expresan con la misma intensidad en el heterocigoto", "Pérdida de un cromosoma", "Mezcla continua de caracteres"], correctText: "Ambos alelos se expresan con la misma intensidad en el heterocigoto", explanation: "Ejemplo: ganado roano (pelos rojos y blancos)." },
-            { id: "btb8", difficulty: "hard", question: "Proporción genotípica de Aa × Aa:", options: ["100 % Aa", "50 % AA y 50 % aa", "25 % AA, 50 % Aa, 25 % aa (1:2:1)", "75 % Aa y 25 % aa"], correctText: "25 % AA, 50 % Aa, 25 % aa (1:2:1)", explanation: "Cuadro de Punnett clásico." },
-            { id: "btb9", difficulty: "hard", question: "¿Qué es un cruzamiento prueba?", options: ["Cruzar dos heterocigotos", "Cruzar el individuo de genotipo desconocido con uno recesivo homocigoto", "Cruzar dos dominantes puros", "Autopolinización"], correctText: "Cruzar el individuo de genotipo desconocido con uno recesivo homocigoto", explanation: "Permite descubrir si es AA o Aa." }
-        ];
+const mathTestB = [
+    { id:"mtb1", difficulty:"easy", question:"Volumen de un cilindro de radio 3 cm y altura 10 cm (π≈3,14):", options:["282,6 cm³","94,2 cm³","188,4 cm³","30 cm³"], correctText:"282,6 cm³", explanation:"πr²h=3,14×9×10=282,6" },
+    { id:"mtb2", difficulty:"easy", question:"Área de un círculo de radio 4 cm (π≈3,14):", options:["50,24 cm²","25,12 cm²","12,56 cm²","16 cm²"], correctText:"50,24 cm²", explanation:"πr²=3,14×16=50,24" },
+    { id:"mtb3", difficulty:"easy", question:"Capacidad en litros de un cubo de arista 8 cm:", options:["0,512 L","0,64 L","0,8 L","1 L"], correctText:"0,512 L", explanation:"V=512 cm³=0,512 L" },
+    { id:"mtb4", difficulty:"medium", question:"Prisma de base triángulo rectángulo (catetos 6 y 8 cm) y altura 10 cm. ¿Volumen?", options:["240 cm³","480 cm³","120 cm³","300 cm³"], correctText:"240 cm³", explanation:"Ab=(6×8)/2=24 → V=24×10=240" },
+    { id:"mtb5", difficulty:"medium", question:"Pirámide de base rectangular 5×7 cm y volumen 70 cm³. ¿Altura?", options:["6 cm","4 cm","5 cm","10 cm"], correctText:"6 cm", explanation:"V=(Ab·h)/3 → 70=(35·h)/3 → h=6" },
+    { id:"mtb6", difficulty:"medium", question:"Área total de un cilindro de radio 3 cm y altura 10 cm (deja en función de π):", options:["78π cm²","60π cm²","48π cm²","90π cm²"], correctText:"78π cm²", explanation:"2πrh+2πr²=60π+18π=78π" },
+    { id:"mtb7", difficulty:"hard", question:"Ortoedro de diagonal 13 cm y base 3×4 cm. ¿Altura?", options:["12 cm","5 cm","9 cm","10 cm"], correctText:"12 cm", explanation:"√(3²+4²+h²)=13 → 9+16+h²=169 → h²=144 → h=12" },
+    { id:"mtb8", difficulty:"hard", question:"Pirámide regular de base cuadrada lado 10 cm y apotema lateral 13 cm. ¿Altura de la pirámide?", options:["12 cm","√119 cm","5 cm","√69 cm"], correctText:"12 cm", explanation:"Apotema de la base=5. Por Pitágoras: h=√(13²−5²)=√(169−25)=√144=12" }
+];
 
-        const bioShort = [
-            { id: "bs1", difficulty: "easy", title: "Niveles de organización", question: "Define nivel abiótico y biótico. Ordena de menor a mayor: Tejido epitelial, Átomo de N, Célula muscular, Organismo humano, Molécula de glucosa.", guideAnswer: "• Abiótico: sin vida (átomos, moléculas).\n• Biótico: con vida (desde célula).\n• Orden: Átomo N < Glucosa < Célula muscular < Tejido < Organismo." },
-            { id: "bs2", difficulty: "easy", title: "Funciones vitales", question: "Enumera las 3 funciones vitales del ser humano e indica los aparatos/sistemas de la función de relación.", guideAnswer: "• Nutrición, Relación y Reproducción.\n• Relación: sentidos, Sistema Nervioso, Endocrino y Aparato Locomotor." },
-            { id: "bs3", difficulty: "medium", title: "Teoría celular", question: "a) Enuncia 2 postulados de la Teoría Celular.\nb) ¿Qué es la diferenciación celular?", guideAnswer: "a) 1) Todo ser vivo está formado por células. 2) La célula es la unidad estructural y funcional. 3) Toda célula procede de otra preexistente.\nb) Proceso por el que células no especializadas se especializan en estructura y función." },
-            { id: "bs4", difficulty: "medium", title: "Célula animal vs vegetal", question: "Cita 3 diferencias estructurales entre célula vegetal y animal.", guideAnswer: "1) Pared de celulosa (vegetal sí / animal no).\n2) Cloroplastos (vegetal sí).\n3) Vacuola grande central (vegetal) vs pequeñas o ausentes (animal)." },
-            { id: "bs5", difficulty: "hard", title: "Mitosis vs Meiosis", question: "Compara mitosis y meiosis: tipo de células, número de hijas y finalidad.", guideAnswer: "• Mitosis: somáticas → 2 diploides idénticas. Crecimiento y reparación.\n• Meiosis: germinales → 4 haploides variadas. Formación de gametos." },
-            { id: "bs6", difficulty: "hard", title: "Cromatina y cromosomas", question: "Explica la relación entre cromatina y cromosomas y en qué momento del ciclo se observa cada una.", guideAnswer: "Misma sustancia (ADN + histonas).\n• Cromatina (descondensada) → Interfase.\n• Cromosomas (condensados) → División celular." }
-        ];
+// ==================== PREGUNTAS CORTAS Y PROBLEMAS (los que enviaste) ====================
+const mathShort = [
+    // Fácil
+    { id:"ms1", difficulty:"easy", title:"Pitágoras – hipotenusa", question:"Calcula la hipotenusa de un triángulo rectángulo cuyos catetos miden 6 cm y 8 cm.", guideAnswer:"√(6²+8²)=√(36+64)=√100=10 cm" },
+    { id:"ms2", difficulty:"easy", title:"Escalera y pared", question:"Una escalera de 5 metros está apoyada en una pared vertical. Si el pie de la escalera está a 3 metros de la pared, ¿a qué altura llega la escalera?", guideAnswer:"√(5²−3²)=√(25−9)=√16=4 m" },
+    { id:"ms3", difficulty:"easy", title:"Área trapecio", question:"Calcula el área de una finca con forma de trapecio cuyas bases miden 20 m y 12 m, y cuya altura es de 8 m.", guideAnswer:"((20+12)×8)/2 = 128 m²" },
+    { id:"ms4", difficulty:"easy", title:"Área círculo", question:"Calcula el área de una mesa redonda cuyo diámetro mide 1,4 metros. (Usa π = 3,14)", guideAnswer:"r=0,7 m → Área=3,14×0,7²=3,14×0,49=1,5386 m²" },
+    { id:"ms5", difficulty:"easy", title:"Área triángulo isósceles", question:"Halla el área de un triángulo isósceles cuyos lados iguales miden 10 cm y su base mide 12 cm.", guideAnswer:"Altura=√(10²−6²)=8 cm → Área=(12×8)/2=48 cm²" },
+    { id:"ms6", difficulty:"easy", title:"Rombo (cometa)", question:"Las diagonales de una cometa con forma de rombo miden 16 cm y 12 cm. Calcula su área y su perímetro.", guideAnswer:"Área=(16×12)/2=96 cm²\nLado=√(8²+6²)=10 cm → Perímetro=40 cm" },
+    { id:"ms7", difficulty:"easy", title:"Pantalla TV", question:"La diagonal de una pantalla de televisión rectangular mide 100 cm y su base mide 80 cm. Calcula el área de la pantalla en cm².", guideAnswer:"Altura=√(100²−80²)=60 cm → Área=80×60=4800 cm²" },
+    { id:"ms8", difficulty:"easy", title:"Cubo – arista y capacidad", question:"Si el área de un cubo es 384 cm², ¿cuánto mide la arista? ¿Qué capacidad en litros tiene el cubo?", guideAnswer:"6a²=384 → a²=64 → a=8 cm\nV=512 cm³=0,512 litros" },
+    { id:"ms9", difficulty:"easy", title:"Cilindro simple", question:"Calcula el área total y el volumen de un cilindro de 3 cm de radio y 10 cm de altura.", guideAnswer:"Área total=2πrh+2πr²=60π+18π=78π cm²\nVolumen=πr²h=90π cm³" },
+    { id:"ms10", difficulty:"easy", title:"Ortoedro caja", question:"Una caja con forma de ortoedro mide 15 cm de largo, 8 cm de ancho y 6 cm de alto. Calcula su volumen y la cantidad de cartón necesaria para construirla (área total).", guideAnswer:"V=15×8×6=720 cm³\nÁrea total=2(15×8+15×6+8×6)=2(120+90+48)=516 cm²" },
 
-        const bioProblems = [
-            { id: "bp1", difficulty: "easy", title: "Dominancia completa (cobayas)", question: "Pelo negro (N) domina sobre blanco (n). Cruzamos macho negro puro (NN) × hembra blanca (nn).\na) Genotipos y fenotipos de F1.\nb) Si se cruzan dos F1, proporciones de F2.", guideAnswer: "a) F1: 100 % Nn → 100 % negro.\nb) Nn × Nn → Gen: 1 NN : 2 Nn : 1 nn. Fen: 3 negro : 1 blanco." },
-            { id: "bp2", difficulty: "medium", title: "Herencia intermedia (Dondiego)", question: "Flores: RR roja, BB blanca, RB rosa.\na) Rosa × blanca.\nb) Rosa × rosa.", guideAnswer: "a) RB × BB → 50 % RB (rosa), 50 % BB (blanca).\nb) RB × RB → 25 % RR, 50 % RB, 25 % BB → 1 roja : 2 rosas : 1 blanca." },
-            { id: "bp3", difficulty: "hard", title: "Codominancia (vacuno)", question: "R rojo, B blanco, RB roano. Toro RB × vaca RR.\na) Probabilidad de ternero blanco.\nb) Proporción de manchas (roano).", guideAnswer: "a) 0 % (no hay BB).\nb) 50 % RB (roano)." },
-            { id: "bp4", difficulty: "hard", title: "Cruzamiento prueba", question: "Tallo alto (T) domina sobre enano (t). Planta alta de genotipo desconocido.\na) ¿Qué cruce realizamos?\nb) Resultados si era Tt.", guideAnswer: "a) Cruzar con tt (enano).\nb) Tt × tt → 50 % Tt (alto), 50 % tt (enano)." }
-        ];
+    // Medio
+    { id:"ms11", difficulty:"medium", title:"Prisma triangular", question:"Calcula el área y el volumen de un prisma regular triangular cuya altura es 6 m y la arista de la base mide 4 m. ¿Cuál es la capacidad del prisma en litros?", guideAnswer:"Ab=(√3/4)×16=4√3 m²\nÁrea total=2·4√3 + 3·4·6 = 8√3 + 72 m²\nV=4√3·6=24√3 m³ ≈ 41,57 m³ = 41570 litros" },
+    { id:"ms12", difficulty:"medium", title:"Pintar habitación", question:"Queremos pintar las paredes y el techo de una habitación de 3 m × 5 m y de 2,4 m de altura. ¿Qué presupuesto necesitamos si la pintura tiene un rendimiento de 0,8 litros/m² y se vende en latas de 2 litros que cuestan 5 € cada una?", guideAnswer:"Paredes: 2·(3+5)·2,4=38,4 m²\nTecho: 15 m² → Total=53,4 m²\nLitros=53,4×0,8=42,72 L → Latas=22 → Coste=110 €" },
+    { id:"ms13", difficulty:"medium", title:"Piscina olímpica", question:"¿Cuánto tiempo necesitaremos para llenar una piscina olímpica de 50 m × 25 m y 2 m de profundidad, si utilizamos dos bombas que vierten agua a razón de 20 litros/segundo?", guideAnswer:"V=50×25×2=2500 m³=2.500.000 L\nCaudal=40 L/s → Tiempo=2.500.000/40=62500 s ≈ 17 h 21 min" },
+    { id:"ms14", difficulty:"medium", title:"Prisma hexagonal", question:"Calcula el área y el volumen de un prisma hexagonal regular cuya arista lateral mide 12 dm y la arista de la base 1,5 m.", guideAnswer:"Convertir: 12 dm=1,2 m\nAb=(3√3/2)·(1,5)²≈5,85 m²\nAl=6·1,5·1,2=10,8 m² → At≈22,5 m²\nV≈5,85·1,2≈7,02 m³" },
+    { id:"ms15", difficulty:"medium", title:"Pirámide octogonal", question:"Calcula el área y el volumen de una pirámide octogonal regular sabiendo que la arista de la base mide 10,5 dm, el radio de la base mide 1,7 m y la altura de la pirámide es 150 cm.", guideAnswer:"10,5 dm=1,05 m; h=1,5 m\nAb≈8·(1,05·1,7)/2≈7,14 m²\nV=(7,14·1,5)/3≈3,57 m³" },
+    { id:"ms16", difficulty:"medium", title:"Diagonal ortoedro", question:"Calcula la diagonal de un ortoedro de dimensiones 3 × 5 × 2 metros. ¿Cuántos litros caben en su interior?", guideAnswer:"d=√(9+25+4)=√38≈6,16 m\nV=30 m³=30.000 litros" },
+    { id:"ms17", difficulty:"medium", title:"Tienda canadiense", question:"Necesitamos cambiar la lona de nuestra tienda de campaña canadiense (suelo incluido) que tiene 1,5 m de altura, 2 m de anchura y 3 m de largo. ¿Cuánta tela necesitaremos?", guideAnswer:"Dos triángulos: 2·(2×1,5)/2=3 m²\nDos rectángulos laterales: 2·(3×√(1²+1,5²))≈2·3·1,8=10,8 m²\nSuelo:6 m² → Total≈19,8 m²" },
+    { id:"ms18", difficulty:"medium", title:"Prisma base triángulo rectángulo", question:"Un prisma recto tiene por base un triángulo rectángulo de catetos 6 cm y 8 cm. Su altura es de 10 cm. Calcula la hipotenusa de la base, el volumen y el área total del prisma.", guideAnswer:"Hipotenusa=10 cm\nV=(6·8/2)·10=240 cm³\nAt=2·24 + (6+8+10)·10=48+240=288 cm²" },
+    { id:"ms19", difficulty:"medium", title:"Pirámide cuadrada – apotema", question:"Una pirámide regular de base cuadrada tiene 6 cm de lado en la base y 4 cm de altura. Calcula su apotema (la altura de una cara lateral), su área total y su volumen.", guideAnswer:"Apotema de la base=3 → apotema lateral=√(4²+3²)=5 cm\nAl=4·(6·5)/2=60 cm² → At=36+60=96 cm²\nV=(36·4)/3=48 cm³" },
+    { id:"ms20", difficulty:"medium", title:"Lata de conservas", question:"Una lata de conservas tiene 8 cm de diámetro y 12 cm de altura. ¿Cuántos mililitros caben en ella (1 cm³=1 mL)? ¿Cuántos cm² de papel necesitamos para la etiqueta que rodea la lata?", guideAnswer:"r=4 → V=π·16·12=192π ≈ 603 mL\nEtiqueta (área lateral)=2πrh=96π ≈ 301,6 cm²" },
 
-        // ---------- MATEMÁTICAS (con más énfasis en geometría para Fácil) ----------
-        const mathTestA = [
-            // Fácil – Geometría básica + Pitágoras
-            { id: "mta1", difficulty: "easy", question: "En un triángulo rectángulo, los catetos miden 6 cm y 8 cm. ¿Cuánto mide la hipotenusa?", options: ["10 cm", "12 cm", "14 cm", "9 cm"], correctText: "10 cm", explanation: "a = √(6² + 8²) = √(36+64) = √100 = 10 cm." },
-            { id: "mta2", difficulty: "easy", question: "¿Cuál es el área de un cuadrado de lado 7 cm?", options: ["14 cm²", "28 cm²", "49 cm²", "21 cm²"], correctText: "49 cm²", explanation: "Área = lado × lado = 7² = 49 cm²." },
-            { id: "mta3", difficulty: "easy", question: "Área de un triángulo de base 10 cm y altura 6 cm:", options: ["60 cm²", "30 cm²", "16 cm²", "40 cm²"], correctText: "30 cm²", explanation: "Área = (base × altura) / 2 = 60/2 = 30 cm²." },
-            { id: "mta4", difficulty: "easy", question: "Perímetro de una circunferencia de radio 5 cm (usa π ≈ 3,14):", options: ["15,7 cm", "31,4 cm", "78,5 cm", "10 cm"], correctText: "31,4 cm", explanation: "Perímetro = 2 × π × r = 2 × 3,14 × 5 = 31,4 cm." },
-            { id: "mta5", difficulty: "easy", question: "Área de un círculo de radio 4 cm (π ≈ 3,14):", options: ["12,56 cm²", "25,12 cm²", "50,24 cm²", "16 cm²"], correctText: "50,24 cm²", explanation: "Área = π × r² = 3,14 × 16 = 50,24 cm²." },
-            // Medio
-            { id: "mta6", difficulty: "medium", question: "Simplifica: (x² − 9)/(x − 3)", options: ["x + 3", "x − 3", "x² − 3", "No se puede"], correctText: "x + 3", explanation: "Diferencia de cuadrados: (x−3)(x+3)/(x−3) = x+3 (x≠3)." },
-            { id: "mta7", difficulty: "medium", question: "¿Cuál es la pendiente de la recta y = 3x − 7?", options: ["−7", "3", "1/3", "7"], correctText: "3", explanation: "En y = mx + b, m es la pendiente." },
-            { id: "mta8", difficulty: "medium", question: "Si un triángulo tiene lados 3, 4 y 5, ¿es rectángulo?", options: ["Sí", "No", "Solo si es isósceles", "Depende del ángulo"], correctText: "Sí", explanation: "3²+4²=9+16=25=5² → teorema de Pitágoras." },
-            // Difícil
-            { id: "mta9", difficulty: "hard", question: "Resuelve: x² − 5x + 6 = 0", options: ["x=2 y x=3", "x=−2 y x=−3", "x=1 y x=6", "x=0 y x=5"], correctText: "x=2 y x=3", explanation: "(x−2)(x−3)=0." },
-            { id: "mta10", difficulty: "hard", question: "¿Cuál es el dominio de f(x) = √(x−2)?", options: ["x ≥ 0", "x ≥ 2", "x > 2", "Todos los reales"], correctText: "x ≥ 2", explanation: "El radicando debe ser ≥ 0." }
-        ];
+    // Difícil
+    { id:"ms21", difficulty:"hard", title:"Dodecaedro", question:"Calcula el área de un dodecaedro cuya arista mide 5 dm sabiendo que el radio de las caras mide 4 dm.", guideAnswer:"12 caras pentagonales. Área de una cara≈(5·5·4)/2=50 dm² → Área total≈600 dm²" },
+    { id:"ms22", difficulty:"hard", title:"Pirámide de Keops", question:"La Pirámide de Keops mide aproximadamente 138 m de altura y unos 230 m de lado en su base cuadrada. Si el edificio en el que vivo ocupa una superficie de 320 m² y tiene 5 pisos de altura (aproximadamente 2,7 m cada piso), ¿cuántas veces cabe mi edificio dentro de la pirámide?", guideAnswer:"V_pirámide=(230²·138)/3≈2.430.600 m³\nV_edificio=320·13,5=4320 m³\nVeces≈562" },
+    { id:"ms23", difficulty:"hard", title:"Latas de tomate", question:"Una empresa vende tomate frito en latas cilíndricas de 10 cm de altura y 7 cm de diámetro. Si produce 2.000 litros de tomate, ¿cuántas latas necesitará? ¿Cuántos m² de papel necesitará para etiquetar la superficie lateral de todas las latas?", guideAnswer:"V_lata=π·(3,5)²·10≈384,8 cm³=0,3848 L\nLatas≈5198\nÁrea lateral una=2π·3,5·10≈219,9 cm² → Total≈114,3 m²" },
+    { id:"ms24", difficulty:"hard", title:"Rectángulo que gira", question:"Considera un rectángulo. Si se rota alrededor de cada uno de sus lados, se forman dos cilindros. Razona si estos cilindros son iguales, si tienen el mismo volumen y si la superficie cilíndrica tiene la misma área.", guideAnswer:"No son iguales. Volúmenes distintos (el de mayor radio tiene más volumen). Áreas laterales también distintas." },
+    { id:"ms25", difficulty:"hard", title:"Prisma base triángulo isósceles", question:"Calcula el área total y el volumen de un prisma recto de 65 cm de altura y cuya base es un triángulo rectángulo isósceles:\na) Si los catetos miden 1 m.\nb) Si la hipotenusa mide 1 m.", guideAnswer:"a) Catetos=100 cm → Ab=5000 cm² → V=325000 cm³\nAt=2·5000+(100+100+141,4)·65≈28311 cm²\nb) Catetos=√2/2 m ≈70,7 cm → cálculos análogos" },
+    { id:"ms26", difficulty:"hard", title:"Pirámide hexagonal", question:"Calcula el área y el volumen de una pirámide regular hexagonal sabiendo que la arista de la base mide 8 cm.\na) Si la arista lateral mide 15 cm.\nb) Si la altura de la pirámide mide 15 cm.", guideAnswer:"Ab=(3√3/2)·64≈166,3 cm²\na) Apotema lateral≈√(15²−(4√3)²)≈13,75 → Al≈330 → At≈496 cm²\nb) V=(166,3·15)/3≈831,5 cm³" },
+    { id:"ms27", difficulty:"hard", title:"Cono + generatriz", question:"Calcula la generatriz, el área total y el volumen de un cono de 3 cm de radio y 4 cm de altura.", guideAnswer:"g=√(3²+4²)=5 cm\nAt=π·3·5+π·9=24π cm²\nV=(π·9·4)/3=12π cm³" },
+    { id:"ms28", difficulty:"hard", title:"Gorro de fiesta", question:"Un gorro de fiesta con forma de cono tiene 10 cm de radio en la base y 26 cm de generatriz. Calcula su altura y la cantidad de cartulina necesaria para hacerlo (área lateral).", guideAnswer:"h=√(26²−10²)=√576=24 cm\nÁrea lateral=π·10·26=260π cm²" },
+    { id:"ms29", difficulty:"hard", title:"Prisma hexagonal regular", question:"Calcula el volumen y el área total de un prisma regular hexagonal cuya base tiene 6 cm de lado y cuya altura es de 10 cm.", guideAnswer:"Ab=(3√3/2)·36≈93,53 cm²\nV≈935,3 cm³\nAt=2·93,53+6·6·10≈547 cm²" },
+    { id:"ms30", difficulty:"hard", title:"Ortoedro diagonal 13", question:"La diagonal de un ortoedro mide 13 cm. Las aristas de su base miden 3 cm y 4 cm. Calcula la altura, el volumen y el área total del ortoedro.", guideAnswer:"h=12 cm\nV=3·4·12=144 cm³\nAt=2(12+36+48)=192 cm²" },
+    { id:"ms31", difficulty:"hard", title:"Pirámide apotema 13", question:"Una pirámide regular de base cuadrada tiene 10 cm de lado en la base y 13 cm de apotema lateral. Calcula su altura, su área total y su volumen.", guideAnswer:"h=12 cm\nAl=4·(10·13)/2=260 → At=100+260=360 cm²\nV=(100·12)/3=400 cm³" },
+    { id:"ms32", difficulty:"hard", title:"Octaedro regular", question:"Un octaedro regular tiene 8 cm de arista. Se puede descomponer en dos pirámides cuadrangulares regulares iguales. Calcula la altura de cada pirámide, el volumen del octaedro y su área total.", guideAnswer:"Altura de cada pirámide=√(8²−(4√2)²)=√32=4√2 cm\nV_octaedro=(√2/3)·a³≈241,4 cm³\nÁrea total=2√3·a²≈221,7 cm²" },
+    { id:"ms33", difficulty:"hard", title:"Rectángulo que genera cilindros", question:"Un rectángulo de 5 cm × 12 cm gira alrededor de uno de sus lados y genera un cilindro. Calcula el volumen y el área total de los dos cilindros posibles. ¿Cuál tiene mayor volumen?", guideAnswer:"Gira 5: r=5, h=12 → V=300π, At=170π\nGira 12: r=12, h=5 → V=720π, At=408π\nMayor volumen: el segundo" },
+    { id:"ms34", difficulty:"hard", title:"Cilindro altura=4r", question:"Un cilindro tiene una altura igual a 4 veces su radio. Su área lateral es de 72π cm². Calcula su radio, su altura, su área total y su volumen.", guideAnswer:"r=3 cm, h=12 cm\nAt=90π cm²\nV=108π cm³" },
+    { id:"ms35", difficulty:"hard", title:"Cono generatriz 17", question:"Un cono tiene una generatriz de 17 cm y un área lateral de 136π cm². Calcula el radio de la base, la altura, el área total y el volumen.", guideAnswer:"r=8 cm, h=15 cm\nAt=200π cm²\nV=320π cm³" },
+    { id:"ms36", difficulty:"hard", title:"Helado (cono + semiesfera)", question:"Un helado está formado por un cono de 3 cm de radio y 10 cm de altura, con una bola de helado semiesférica del mismo radio encima. Calcula el volumen total del helado (cono lleno) y la superficie exterior que se ve (área lateral del cono + superficie de la semiesfera).", guideAnswer:"V_cono=30π, V_semiesfera=18π → Total=48π cm³\nÁrea visible=π·3·√(3²+10²)+2π·9≈31,6π+18π=49,6π cm²" },
+    { id:"ms37", difficulty:"hard", title:"Señal hexagonal", question:"Calcula el área de una señal de tráfico o baldosa hexagonal regular de 6 cm de lado.", guideAnswer:"Área=(3√3/2)·36≈93,53 cm²" },
+    { id:"ms38", difficulty:"hard", title:"Jardín con piscina", question:"En un jardín rectangular de 15 m de largo por 10 m de ancho se construye una piscina circular en el centro de 3 m de radio. ¿Qué superficie de césped queda libre alrededor de la piscina?", guideAnswer:"150 − π·9 ≈ 150−28,27=121,73 m²" },
+    { id:"ms39", difficulty:"hard", title:"Fachada triangular", question:"Se quiere pintar la fachada triangular de un almacén. Sabemos que el ancho total de la fachada (base) es de 16 metros y que la caída del tejado desde la cumbrera hasta el borde mide 10 metros. Si cada bote de pintura cubre 12 m², ¿cuántos botes necesitaremos comprar?", guideAnswer:"Es un triángulo isósceles. Altura=√(10²−8²)=6 m → Área=48 m² → Botes=4" }
+];
 
-        const mathTestB = [
-            { id: "mtb1", difficulty: "easy", question: "Volumen de un prisma de área de base 20 cm² y altura 5 cm:", options: ["25 cm³", "100 cm³", "50 cm³", "4 cm³"], correctText: "100 cm³", explanation: "Volumen = Área base × altura = 20 × 5 = 100 cm³." },
-            { id: "mtb2", difficulty: "easy", question: "Área de un rombo con diagonales 8 cm y 6 cm:", options: ["48 cm²", "24 cm²", "14 cm²", "28 cm²"], correctText: "24 cm²", explanation: "Área = (D × d) / 2 = (8 × 6) / 2 = 24 cm²." },
-            { id: "mtb3", difficulty: "easy", question: "Volumen de un cilindro de radio 3 cm y altura 10 cm (π ≈ 3,14):", options: ["94,2 cm³", "282,6 cm³", "188,4 cm³", "30 cm³"], correctText: "282,6 cm³", explanation: "V = π r² h = 3,14 × 9 × 10 = 282,6 cm³." },
-            { id: "mtb4", difficulty: "medium", question: "Si P(A) = 0,4 y P(B) = 0,3 y son independientes, P(A∩B) =", options: ["0,7", "0,12", "0,1", "1,2"], correctText: "0,12", explanation: "Independientes → producto." },
-            { id: "mtb5", difficulty: "medium", question: "Derivada de f(x) = 3x² − 5x + 1", options: ["6x − 5", "3x − 5", "6x + 1", "x² − 5"], correctText: "6x − 5", explanation: "Regla de la potencia." },
-            { id: "mtb6", difficulty: "medium", question: "¿Cuántos lados tiene un polígono regular cuyos ángulos interiores miden 108°?", options: ["5", "6", "8", "4"], correctText: "5", explanation: "Fórmula: [(n−2)·180]/n = 108 → n=5 (pentágono)." },
-            { id: "mtb7", difficulty: "hard", question: "Límite de (x²−1)/(x−1) cuando x→1", options: ["0", "1", "2", "No existe"], correctText: "2", explanation: "Se simplifica a x+1 → 2." },
-            { id: "mtb8", difficulty: "hard", question: "Integral de 2x dx", options: ["x² + C", "2x² + C", "x + C", "2 + C"], correctText: "x² + C", explanation: "∫2x = x² + C." },
-            { id: "mtb9", difficulty: "hard", question: "Si cos θ = 3/5 y θ es agudo, ¿cuánto vale sen θ?", options: ["4/5", "3/5", "5/3", "5/4"], correctText: "4/5", explanation: "Triángulo 3-4-5." }
-        ];
+// Los problemas largos se reutilizan de short (se eligen 2 al azar)
+const mathProblems = mathShort.filter(q => q.difficulty !== "easy" || true); // todos disponibles, se filtran por dificultad
 
-        const mathShort = [
-            { id: "ms1", difficulty: "easy", title: "Teorema de Pitágoras", question: "Un triángulo rectángulo tiene un cateto de 5 cm y la hipotenusa de 13 cm. Calcula el otro cateto. Explica el proceso.", guideAnswer: "b = √(a² − c²) = √(13² − 5²) = √(169 − 25) = √144 = 12 cm." },
-            { id: "ms2", difficulty: "easy", title: "Área de trapecio y círculo", question: "a) Calcula el área de un trapecio con bases 12 cm y 8 cm y altura 5 cm.\nb) Calcula el área de un círculo de radio 6 cm (π = 3,14).", guideAnswer: "a) Área = ((12+8)×5)/2 = 50 cm².\nb) Área = π r² = 3,14 × 36 = 113,04 cm²." },
-            { id: "ms3", difficulty: "medium", title: "Sistemas de ecuaciones", question: "Resuelve el sistema: { 2x + y = 7 ; x − y = 2 }", guideAnswer: "Sumando: 3x = 9 → x=3; y=1. Solución (3,1)." },
-            { id: "ms4", difficulty: "medium", title: "Función cuadrática", question: "Determina el vértice de la parábola y = x² − 4x + 3.", guideAnswer: "x = −b/2a = 2; y = 2²−4·2+3 = −1. Vértice (2,−1)." },
-            { id: "ms5", difficulty: "hard", title: "Progresión aritmética", question: "Calcula la suma de los 20 primeros términos de la PA: 3, 7, 11, 15…", guideAnswer: "a₁=3, d=4. a₂₀=3+19·4=79. S₂₀ = (20/2)·(3+79)=820." },
-            { id: "ms6", difficulty: "hard", title: "Probabilidad condicionada", question: "En una urna hay 4 bolas rojas y 6 azules. Se extraen 2 sin reposición. ¿Probabilidad de que la segunda sea roja sabiendo que la primera fue azul?", guideAnswer: "Tras extraer azul quedan 4R y 5A (total 9). P=4/9." }
-        ];
+// ==================== UTILIDADES ====================
+function shuffleArray(arr) {
+    const a = [...arr];
+    for (let i = a.length-1; i>0; i--) {
+        const j = Math.floor(Math.random()*(i+1));
+        [a[i],a[j]]=[a[j],a[i]];
+    }
+    return a;
+}
+function prepareQuestion(q) {
+    if (!q.options) return q;
+    const shuffled = shuffleArray(q.options);
+    return {...q, shuffledOptions:shuffled, correctIndex:shuffled.indexOf(q.correctText)};
+}
+function pickByDifficulty(pool, count, difficulty) {
+    let available = pool.filter(item => item.difficulty === difficulty && !usedIds.has(item.id));
+    if (available.length < count) {
+        const others = pool.filter(item => !usedIds.has(item.id));
+        available = [...available, ...shuffleArray(others)];
+    }
+    if (available.length < count) {
+        usedIds.clear();
+        available = pool.filter(item => item.difficulty === difficulty);
+        if (available.length < count) available = pool;
+    }
+    const selected = shuffleArray(available).slice(0, count);
+    selected.forEach(item => usedIds.add(item.id));
+    return selected;
+}
 
-        const mathProblems = [
-            { id: "mp1", difficulty: "easy", title: "Cilindro y cono", question: "Un cilindro tiene radio 4 cm y altura 10 cm.\na) Calcula su volumen (π = 3,14).\nb) Un cono tiene el mismo radio y la misma altura. ¿Cuál es su volumen?", guideAnswer: "a) V = π r² h = 3,14 × 16 × 10 = 502,4 cm³.\nb) V = (π r² h)/3 = 502,4 / 3 ≈ 167,47 cm³." },
-            { id: "mp2", difficulty: "easy", title: "Prisma y pirámide", question: "Una pirámide tiene área de base 30 cm² y altura 9 cm. Calcula su volumen.\nUn prisma tiene la misma área de base y la misma altura. ¿Cuál es su volumen?", guideAnswer: "Pirámide: V = (Área base × h)/3 = (30×9)/3 = 90 cm³.\nPrisma: V = Área base × h = 30×9 = 270 cm³." },
-            { id: "mp3", difficulty: "medium", title: "Movimiento rectilíneo", question: "Un coche sale a 80 km/h. Una hora después sale otro a 100 km/h por la misma carretera. ¿Cuándo y a qué distancia alcanza al primero?", guideAnswer: "Sea t horas del segundo. 80(t+1)=100t → 80t+80=100t → t=4 h. Distancia=400 km." },
-            { id: "mp4", difficulty: "hard", title: "Optimización", question: "Se quiere cercar un terreno rectangular junto a un río (no necesita valla en ese lado) con 120 m de valla. ¿Cuáles son las dimensiones que maximizan el área?", guideAnswer: "Sea x el lado perpendicular al río → 2x + y =120 → y=120−2x.\nA=x(120−2x)=120x−2x². Máximo en x=30 → y=60. Dimensiones 30 m × 60 m." }
-        ];
+// ==================== NAVEGACIÓN ====================
+function selectSubject(subj) {
+    currentSubject = subj;
+    document.getElementById('subjectScreen').classList.add('hidden');
+    if (subj === 'bio') {
+        document.getElementById('bioUnderConstruction').classList.remove('hidden');
+    } else {
+        document.getElementById('difficultyScreen').classList.remove('hidden');
+    }
+}
+function backToSubject() {
+    document.getElementById('difficultyScreen').classList.add('hidden');
+    document.getElementById('subjectScreen').classList.remove('hidden');
+    renderHistory();
+}
+function backToSubjectFromBio() {
+    document.getElementById('bioUnderConstruction').classList.add('hidden');
+    document.getElementById('subjectScreen').classList.remove('hidden');
+    renderHistory();
+}
+function confirmExitExam() {
+    if (confirm('¿Seguro que quieres salir? Se perderá el progreso.')) {
+        clearInterval(timerInterval);
+        document.getElementById('examScreen').classList.add('hidden');
+        document.getElementById('subjectScreen').classList.remove('hidden');
+        renderHistory();
+    }
+}
 
-        // ==================== UTILIDADES ====================
-        function shuffleArray(arr) {
-            const a = [...arr];
-            for (let i = a.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [a[i], a[j]] = [a[j], a[i]];
-            }
-            return a;
-        }
+function startExam(diff) {
+    currentDifficulty = diff;
+    usedIds.clear();
+    document.getElementById('difficultyScreen').classList.add('hidden');
+    document.getElementById('examScreen').classList.remove('hidden');
+    document.getElementById('resultsBanner').classList.add('hidden');
 
-        function prepareQuestion(q) {
-            if (!q.options) return q;
-            const shuffled = shuffleArray(q.options);
-            return { ...q, shuffledOptions: shuffled, correctIndex: shuffled.indexOf(q.correctText) };
-        }
+    // Apuntes solo en Fácil
+    document.getElementById('formulaBox').classList.toggle('hidden', diff !== 'easy');
 
-        function pickByDifficulty(pool, count, difficulty) {
-            let available = pool.filter(item => item.difficulty === difficulty && !usedIds.has(item.id));
-            if (available.length < count) {
-                const others = pool.filter(item => !usedIds.has(item.id) && item.difficulty !== difficulty);
-                available = [...available, ...shuffleArray(others)];
-            }
-            if (available.length < count) {
-                usedIds.clear();
-                available = pool.filter(item => item.difficulty === difficulty);
-                if (available.length < count) available = pool;
-            }
-            const selected = shuffleArray(available).slice(0, count);
-            selected.forEach(item => usedIds.add(item.id));
-            return selected;
-        }
+    const diffName = {easy:'Fácil', medium:'Medio', hard:'Difícil'}[diff];
+    document.getElementById('examSubtitle').textContent = `Dificultad: ${diffName}`;
 
-        // ==================== NAVEGACIÓN ====================
-        function selectSubject(subj) {
-            currentSubject = subj;
-            document.getElementById('subjectScreen').classList.add('hidden');
-            document.getElementById('difficultyScreen').classList.remove('hidden');
-            document.getElementById('diffTitle').textContent = subj === 'bio' ? 'Biología – Elige dificultad' : 'Matemáticas – Elige dificultad';
-        }
+    activeExamData.testA = pickByDifficulty(mathTestA, 5, diff).map(prepareQuestion);
+    activeExamData.testB = pickByDifficulty(mathTestB, 5, diff).map(prepareQuestion);
+    activeExamData.short = pickByDifficulty(mathShort, 3, diff);
+    activeExamData.problems = pickByDifficulty(mathShort, 2, diff); // reutilizamos el banco grande
 
-        function backToSubject() {
-            document.getElementById('difficultyScreen').classList.add('hidden');
-            document.getElementById('subjectScreen').classList.remove('hidden');
-            renderHistory();
-        }
+    renderExam();
+    startTimer();
+    window.scrollTo(0,0);
+}
 
-        function confirmExitExam() {
-            if (confirm('¿Seguro que quieres salir? Se perderá el progreso actual.')) {
-                clearInterval(timerInterval);
-                document.getElementById('examScreen').classList.add('hidden');
-                document.getElementById('subjectScreen').classList.remove('hidden');
-                renderHistory();
-            }
-        }
+// ==================== RENDER ====================
+function renderExam() {
+    document.getElementById('testAContainer').innerHTML = activeExamData.testA.map((q,idx) => `
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm space-y-3">
+            <p class="font-bold text-slate-800"><span class="text-emerald-600 font-extrabold mr-1">${idx+1}.</span> ${q.question}</p>
+            <div class="space-y-2 pl-2">
+                ${q.shuffledOptions.map((opt,oIdx)=>`
+                    <label class="flex items-start space-x-2.5 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
+                        <input type="radio" name="ans_${q.id}" value="${oIdx}" class="mt-0.5 text-emerald-600">
+                        <span class="text-slate-700">${opt}</span>
+                    </label>`).join('')}
+            </div>
+            <div id="feedback-${q.id}" class="hidden mt-3 p-3 rounded-lg text-xs font-medium"></div>
+        </div>`).join('');
 
-        function startExam(diff) {
-            currentDifficulty = diff;
-            usedIds.clear();
-            document.getElementById('difficultyScreen').classList.add('hidden');
-            document.getElementById('examScreen').classList.remove('hidden');
-            document.getElementById('resultsBanner').classList.add('hidden');
+    document.getElementById('testBContainer').innerHTML = activeExamData.testB.map((q,idx) => `
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm space-y-3">
+            <p class="font-bold text-slate-800"><span class="text-emerald-600 font-extrabold mr-1">${idx+6}.</span> ${q.question}</p>
+            <div class="space-y-2 pl-2">
+                ${q.shuffledOptions.map((opt,oIdx)=>`
+                    <label class="flex items-start space-x-2.5 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
+                        <input type="radio" name="ans_${q.id}" value="${oIdx}" class="mt-0.5 text-emerald-600">
+                        <span class="text-slate-700">${opt}</span>
+                    </label>`).join('')}
+            </div>
+            <div id="feedback-${q.id}" class="hidden mt-3 p-3 rounded-lg text-xs font-medium"></div>
+        </div>`).join('');
 
-            // Mostrar o ocultar el recuadro de apuntes
-            const formulaBox = document.getElementById('formulaBox');
-            if (currentSubject === 'math' && diff === 'easy') {
-                formulaBox.classList.remove('hidden');
-            } else {
-                formulaBox.classList.add('hidden');
-            }
-
-            const subjName = currentSubject === 'bio' ? 'Biología' : 'Matemáticas';
-            const diffName = { easy: 'Fácil', medium: 'Medio', hard: 'Difícil' }[diff];
-            document.getElementById('examTitle').textContent = `Examen de ${subjName}`;
-            document.getElementById('examSubtitle').textContent = `Dificultad: ${diffName}`;
-
-            if (currentSubject === 'bio') {
-                activeExamData.testA = pickByDifficulty(bioTestA, 5, diff).map(prepareQuestion);
-                activeExamData.testB = pickByDifficulty(bioTestB, 5, diff).map(prepareQuestion);
-                activeExamData.short = pickByDifficulty(bioShort, 3, diff);
-                activeExamData.problems = pickByDifficulty(bioProblems, 2, diff);
-            } else {
-                activeExamData.testA = pickByDifficulty(mathTestA, 5, diff).map(prepareQuestion);
-                activeExamData.testB = pickByDifficulty(mathTestB, 5, diff).map(prepareQuestion);
-                activeExamData.short = pickByDifficulty(mathShort, 3, diff);
-                activeExamData.problems = pickByDifficulty(mathProblems, 2, diff);
-            }
-
-            renderExam();
-            startTimer();
-            window.scrollTo(0, 0);
-        }
-
-        // ==================== RENDER ====================
-        function renderExam() {
-            document.getElementById('testAContainer').innerHTML = activeExamData.testA.map((q, idx) => `
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm space-y-3" id="card-${q.id}">
-                    <p class="font-bold text-slate-800"><span class="text-emerald-600 font-extrabold mr-1">${idx + 1}.</span> ${q.question}</p>
-                    <div class="space-y-2 pl-2">
-                        ${q.shuffledOptions.map((opt, oIdx) => `
-                            <label class="flex items-start space-x-2.5 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200 transition-colors">
-                                <input type="radio" name="ans_${q.id}" value="${oIdx}" class="mt-0.5 text-emerald-600 focus:ring-emerald-500">
-                                <span class="text-slate-700">${opt}</span>
-                            </label>
-                        `).join('')}
-                    </div>
-                    <div id="feedback-${q.id}" class="hidden mt-3 p-3 rounded-lg text-xs font-medium"></div>
+    document.getElementById('shortQuestionsContainer').innerHTML = activeExamData.short.map((q,idx) => `
+        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-sm">
+            <div class="flex justify-between items-start">
+                <h3 class="font-bold text-slate-800"><span class="text-emerald-600 font-extrabold mr-1">Pregunta ${idx+1}:</span> ${q.title}</h3>
+                <span class="text-xs bg-slate-200 text-slate-700 font-bold px-2 py-1 rounded">1.2 pts</span>
+            </div>
+            <p class="text-slate-700 whitespace-pre-line">${q.question}</p>
+            <textarea id="userAns_${q.id}" rows="4" class="w-full p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Escribe tu resolución..."></textarea>
+            <div id="rubric-${q.id}" class="hidden pt-3 border-t border-slate-200 space-y-3">
+                <div class="bg-emerald-50 p-3.5 rounded-xl border border-emerald-200 text-xs">
+                    <span class="font-extrabold text-emerald-800 block mb-1">Solución de referencia:</span>
+                    <p class="whitespace-pre-line font-mono">${q.guideAnswer}</p>
                 </div>
-            `).join('');
-
-            document.getElementById('testBContainer').innerHTML = activeExamData.testB.map((q, idx) => `
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm space-y-3" id="card-${q.id}">
-                    <p class="font-bold text-slate-800"><span class="text-emerald-600 font-extrabold mr-1">${idx + 6}.</span> ${q.question}</p>
-                    <div class="space-y-2 pl-2">
-                        ${q.shuffledOptions.map((opt, oIdx) => `
-                            <label class="flex items-start space-x-2.5 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200 transition-colors">
-                                <input type="radio" name="ans_${q.id}" value="${oIdx}" class="mt-0.5 text-emerald-600 focus:ring-emerald-500">
-                                <span class="text-slate-700">${opt}</span>
-                            </label>
-                        `).join('')}
-                    </div>
-                    <div id="feedback-${q.id}" class="hidden mt-3 p-3 rounded-lg text-xs font-medium"></div>
+                <div class="flex items-center space-x-4 bg-white p-3 rounded-xl border">
+                    <span class="text-xs font-bold">Autoevaluación:</span>
+                    <select id="score_${q.id}" class="bg-slate-100 border text-xs font-bold rounded-lg p-1.5">
+                        <option value="1.2">100% (1.2)</option>
+                        <option value="0.9">75% (0.9)</option>
+                        <option value="0.6">50% (0.6)</option>
+                        <option value="0.3">25% (0.3)</option>
+                        <option value="0.0">0% (0.0)</option>
+                    </select>
                 </div>
-            `).join('');
+            </div>
+        </div>`).join('');
 
-            document.getElementById('shortQuestionsContainer').innerHTML = activeExamData.short.map((q, idx) => `
-                <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-sm" id="card-${q.id}">
-                    <div class="flex justify-between items-start">
-                        <h3 class="font-bold text-slate-800"><span class="text-emerald-600 font-extrabold mr-1">Pregunta ${idx + 1}:</span> ${q.title}</h3>
-                        <span class="text-xs bg-slate-200/80 text-slate-700 font-bold px-2 py-1 rounded">1.2 Puntos</span>
-                    </div>
-                    <p class="text-slate-700 text-xs md:text-sm whitespace-pre-line">${q.question}</p>
-                    <textarea id="userAns_${q.id}" rows="4" class="w-full p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm bg-white" placeholder="Escribe tu respuesta aquí..."></textarea>
-                    <div id="rubric-${q.id}" class="hidden pt-3 border-t border-slate-200 space-y-3">
-                        <div class="bg-emerald-50/80 p-3.5 rounded-xl border border-emerald-200 text-xs text-emerald-950">
-                            <span class="font-extrabold text-emerald-800 block mb-1">Solución de referencia:</span>
-                            <p class="whitespace-pre-line leading-relaxed">${q.guideAnswer}</p>
-                        </div>
-                        <div class="flex items-center space-x-4 bg-white p-3 rounded-xl border border-slate-200">
-                            <span class="text-xs font-bold text-slate-700">Autoevaluación:</span>
-                            <select id="score_${q.id}" class="bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold rounded-lg p-1.5 focus:ring-emerald-500">
-                                <option value="1.2">100 % (1.2)</option>
-                                <option value="0.9">75 % (0.9)</option>
-                                <option value="0.6">50 % (0.6)</option>
-                                <option value="0.3">25 % (0.3)</option>
-                                <option value="0.0">0 % (0.0)</option>
-                            </select>
-                        </div>
-                    </div>
+    document.getElementById('problemsContainer').innerHTML = activeExamData.problems.map((q,idx) => `
+        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-sm">
+            <div class="flex justify-between items-start">
+                <h3 class="font-bold text-slate-800"><span class="text-emerald-600 font-extrabold mr-1">Problema ${idx+1}:</span> ${q.title}</h3>
+                <span class="text-xs bg-slate-200 text-slate-700 font-bold px-2 py-1 rounded">1.2 pts</span>
+            </div>
+            <p class="text-slate-700 whitespace-pre-line bg-white p-3 rounded-lg border">${q.question}</p>
+            <textarea id="userAns_${q.id}" rows="5" class="w-full p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 text-sm font-mono" placeholder="Desarrolla paso a paso..."></textarea>
+            <div id="rubric-${q.id}" class="hidden pt-3 border-t border-slate-200 space-y-3">
+                <div class="bg-emerald-50 p-3.5 rounded-xl border border-emerald-200 text-xs">
+                    <span class="font-extrabold text-emerald-800 block mb-1">Resolución de referencia:</span>
+                    <p class="whitespace-pre-line font-mono">${q.guideAnswer}</p>
                 </div>
-            `).join('');
-
-            document.getElementById('problemsContainer').innerHTML = activeExamData.problems.map((q, idx) => `
-                <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-sm" id="card-${q.id}">
-                    <div class="flex justify-between items-start">
-                        <h3 class="font-bold text-slate-800"><span class="text-emerald-600 font-extrabold mr-1">Problema ${idx + 1}:</span> ${q.title}</h3>
-                        <span class="text-xs bg-slate-200/80 text-slate-700 font-bold px-2 py-1 rounded">1.2 Puntos</span>
-                    </div>
-                    <p class="text-slate-700 text-xs md:text-sm whitespace-pre-line leading-relaxed bg-white p-3 rounded-lg border border-slate-200">${q.question}</p>
-                    <textarea id="userAns_${q.id}" rows="5" class="w-full p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm bg-white font-mono text-xs" placeholder="Desarrolla tu resolución paso a paso..."></textarea>
-                    <div id="rubric-${q.id}" class="hidden pt-3 border-t border-slate-200 space-y-3">
-                        <div class="bg-emerald-50/80 p-3.5 rounded-xl border border-emerald-200 text-xs text-emerald-950">
-                            <span class="font-extrabold text-emerald-800 block mb-1">Resolución de referencia:</span>
-                            <p class="whitespace-pre-line leading-relaxed font-mono text-xs">${q.guideAnswer}</p>
-                        </div>
-                        <div class="flex items-center space-x-4 bg-white p-3 rounded-xl border border-slate-200">
-                            <span class="text-xs font-bold text-slate-700">Autoevaluación:</span>
-                            <select id="score_${q.id}" class="bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold rounded-lg p-1.5 focus:ring-emerald-500">
-                                <option value="1.2">100 % (1.2)</option>
-                                <option value="0.9">75 % (0.9)</option>
-                                <option value="0.6">50 % (0.6)</option>
-                                <option value="0.3">25 % (0.3)</option>
-                                <option value="0.0">0 % (0.0)</option>
-                            </select>
-                        </div>
-                    </div>
+                <div class="flex items-center space-x-4 bg-white p-3 rounded-xl border">
+                    <span class="text-xs font-bold">Autoevaluación:</span>
+                    <select id="score_${q.id}" class="bg-slate-100 border text-xs font-bold rounded-lg p-1.5">
+                        <option value="1.2">100% (1.2)</option>
+                        <option value="0.9">75% (0.9)</option>
+                        <option value="0.6">50% (0.6)</option>
+                        <option value="0.3">25% (0.3)</option>
+                        <option value="0.0">0% (0.0)</option>
+                    </select>
                 </div>
-            `).join('');
+            </div>
+        </div>`).join('');
+}
+
+// ==================== TIMER & EVALUACIÓN ====================
+function startTimer() {
+    clearInterval(timerInterval);
+    secondsRemaining = 50*60;
+    updateTimerDisplay();
+    timerInterval = setInterval(()=>{
+        secondsRemaining--;
+        updateTimerDisplay();
+        if (secondsRemaining<=0){ clearInterval(timerInterval); alert('¡Tiempo finalizado!'); evaluateExam(); }
+    },1000);
+}
+function updateTimerDisplay() {
+    const m=Math.floor(secondsRemaining/60), s=secondsRemaining%60;
+    document.getElementById('timeRemaining').textContent = `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+}
+
+function evaluateExam() {
+    clearInterval(timerInterval);
+    let scoreA=0, scoreB=0;
+
+    activeExamData.testA.forEach(q=>{
+        const sel=document.querySelector(`input[name="ans_${q.id}"]:checked`);
+        const fb=document.getElementById(`feedback-${q.id}`);
+        fb.classList.remove('hidden');
+        if (sel && parseInt(sel.value)===q.correctIndex){
+            scoreA+=0.4;
+            fb.className='mt-3 p-3 rounded-lg text-xs font-medium bg-emerald-100 text-emerald-900 border border-emerald-200';
+            fb.innerHTML=`<strong>¡Correcto! (+0.4)</strong> ${q.explanation}`;
+        } else {
+            fb.className='mt-3 p-3 rounded-lg text-xs font-medium bg-rose-100 text-rose-900 border border-rose-200';
+            fb.innerHTML=`<strong>Incorrecto.</strong> Correcta: <em>${q.correctText}</em>. ${q.explanation}`;
         }
-
-        // ==================== TIMER ====================
-        function startTimer() {
-            clearInterval(timerInterval);
-            secondsRemaining = 50 * 60;
-            updateTimerDisplay();
-            timerInterval = setInterval(() => {
-                secondsRemaining--;
-                updateTimerDisplay();
-                if (secondsRemaining <= 0) {
-                    clearInterval(timerInterval);
-                    alert('¡Tiempo finalizado! Se procederá a corregir automáticamente.');
-                    evaluateExam();
-                }
-            }, 1000);
+    });
+    activeExamData.testB.forEach(q=>{
+        const sel=document.querySelector(`input[name="ans_${q.id}"]:checked`);
+        const fb=document.getElementById(`feedback-${q.id}`);
+        fb.classList.remove('hidden');
+        if (sel && parseInt(sel.value)===q.correctIndex){
+            scoreB+=0.4;
+            fb.className='mt-3 p-3 rounded-lg text-xs font-medium bg-emerald-100 text-emerald-900 border border-emerald-200';
+            fb.innerHTML=`<strong>¡Correcto! (+0.4)</strong> ${q.explanation}`;
+        } else {
+            fb.className='mt-3 p-3 rounded-lg text-xs font-medium bg-rose-100 text-rose-900 border border-rose-200';
+            fb.innerHTML=`<strong>Incorrecto.</strong> Correcta: <em>${q.correctText}</em>. ${q.explanation}`;
         }
+    });
 
-        function updateTimerDisplay() {
-            const mins = Math.floor(secondsRemaining / 60);
-            const secs = secondsRemaining % 60;
-            document.getElementById('timeRemaining').textContent =
-                `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-        }
+    activeExamData.short.forEach(q=>document.getElementById(`rubric-${q.id}`).classList.remove('hidden'));
+    activeExamData.problems.forEach(q=>document.getElementById(`rubric-${q.id}`).classList.remove('hidden'));
 
-        // ==================== EVALUACIÓN ====================
-        function evaluateExam() {
-            clearInterval(timerInterval);
-            let scoreA = 0, scoreB = 0;
+    const updateSelf=()=>{
+        let s=0, p=0;
+        activeExamData.short.forEach(q=>s+=parseFloat(document.getElementById(`score_${q.id}`).value));
+        activeExamData.problems.forEach(q=>p+=parseFloat(document.getElementById(`score_${q.id}`).value));
+        const total=scoreA+scoreB+s+p;
+        document.getElementById('finalScoreDisplay').textContent=total.toFixed(1);
+        document.getElementById('scoreTestA').textContent=`${scoreA.toFixed(1)} / 2.0`;
+        document.getElementById('scoreTestB').textContent=`${scoreB.toFixed(1)} / 2.0`;
+        document.getElementById('scoreShort').textContent=`${s.toFixed(1)} / 3.6`;
+        document.getElementById('scoreProblems').textContent=`${p.toFixed(1)} / 2.4`;
+        const fb=document.getElementById('gradeFeedback');
+        if(total>=9){fb.textContent='¡Excelente!';fb.className='text-sm font-bold mt-1 text-emerald-600';}
+        else if(total>=7){fb.textContent='¡Muy buen trabajo!';fb.className='text-sm font-bold mt-1 text-teal-600';}
+        else if(total>=5){fb.textContent='Aprobado. Repasa los fallos.';fb.className='text-sm font-bold mt-1 text-amber-600';}
+        else{fb.textContent='Necesitas refuerzo.';fb.className='text-sm font-bold mt-1 text-rose-600';}
+    };
+    activeExamData.short.concat(activeExamData.problems).forEach(q=>{
+        document.getElementById(`score_${q.id}`).onchange=updateSelf;
+    });
+    updateSelf();
+    document.getElementById('resultsBanner').classList.remove('hidden');
+    window.scrollTo({top:0,behavior:'smooth'});
+}
 
-            activeExamData.testA.forEach(q => {
-                const selected = document.querySelector(`input[name="ans_${q.id}"]:checked`);
-                const fb = document.getElementById(`feedback-${q.id}`);
-                fb.classList.remove('hidden');
-                if (selected && parseInt(selected.value) === q.correctIndex) {
-                    scoreA += 0.4;
-                    fb.className = 'mt-3 p-3 rounded-lg text-xs font-medium bg-emerald-100 text-emerald-900 border border-emerald-200';
-                    fb.innerHTML = `<strong>¡Correcto! (+0.4)</strong> ${q.explanation}`;
-                } else {
-                    fb.className = 'mt-3 p-3 rounded-lg text-xs font-medium bg-rose-100 text-rose-900 border border-rose-200';
-                    fb.innerHTML = `<strong>Incorrecto (0.0).</strong> Correcta: <em>${q.correctText}</em>. ${q.explanation}`;
-                }
-            });
+// ==================== HISTORIAL ====================
+function getScores(){ try{return JSON.parse(localStorage.getItem('examScoresV2')||'[]');}catch{return[];} }
+function saveScore(total){
+    const scores=getScores();
+    scores.unshift({subject:'math',difficulty:currentDifficulty,score:parseFloat(total.toFixed(1)),date:new Date().toLocaleString('es-ES')});
+    if(scores.length>30)scores.length=30;
+    localStorage.setItem('examScoresV2',JSON.stringify(scores));
+}
+function saveAndReturnHome(){
+    saveScore(parseFloat(document.getElementById('finalScoreDisplay').textContent));
+    document.getElementById('examScreen').classList.add('hidden');
+    document.getElementById('subjectScreen').classList.remove('hidden');
+    renderHistory();
+}
+function renderHistory(){
+    const list=document.getElementById('historyList');
+    const scores=getScores();
+    if(!scores.length){list.innerHTML='<p class="text-slate-400 italic">Aún no hay exámenes guardados.</p>';return;}
+    list.innerHTML=scores.slice(0,10).map(s=>{
+        const diff={easy:'Fácil',medium:'Medio',hard:'Difícil'}[s.difficulty]||s.difficulty;
+        const color=s.score>=7?'text-emerald-600':s.score>=5?'text-amber-600':'text-rose-600';
+        return `<div class="flex justify-between items-center py-1 border-b border-slate-100 last:border-0">
+            <span>Matemáticas · ${diff} · <span class="text-xs text-slate-400">${s.date}</span></span>
+            <span class="font-bold ${color}">${s.score.toFixed(1)} / 10</span>
+        </div>`;
+    }).join('');
+}
+function clearHistory(){if(confirm('¿Borrar historial?')){localStorage.removeItem('examScoresV2');renderHistory();}}
 
-            activeExamData.testB.forEach(q => {
-                const selected = document.querySelector(`input[name="ans_${q.id}"]:checked`);
-                const fb = document.getElementById(`feedback-${q.id}`);
-                fb.classList.remove('hidden');
-                if (selected && parseInt(selected.value) === q.correctIndex) {
-                    scoreB += 0.4;
-                    fb.className = 'mt-3 p-3 rounded-lg text-xs font-medium bg-emerald-100 text-emerald-900 border border-emerald-200';
-                    fb.innerHTML = `<strong>¡Correcto! (+0.4)</strong> ${q.explanation}`;
-                } else {
-                    fb.className = 'mt-3 p-3 rounded-lg text-xs font-medium bg-rose-100 text-rose-900 border border-rose-200';
-                    fb.innerHTML = `<strong>Incorrecto (0.0).</strong> Correcta: <em>${q.correctText}</em>. ${q.explanation}`;
-                }
-            });
-
-            activeExamData.short.forEach(q => document.getElementById(`rubric-${q.id}`).classList.remove('hidden'));
-            activeExamData.problems.forEach(q => document.getElementById(`rubric-${q.id}`).classList.remove('hidden'));
-
-            const updateSelf = () => {
-                let sShort = 0, sProb = 0;
-                activeExamData.short.forEach(q => sShort += parseFloat(document.getElementById(`score_${q.id}`).value));
-                activeExamData.problems.forEach(q => sProb += parseFloat(document.getElementById(`score_${q.id}`).value));
-                const total = scoreA + scoreB + sShort + sProb;
-
-                document.getElementById('finalScoreDisplay').textContent = total.toFixed(1);
-                document.getElementById('scoreTestA').textContent = `${scoreA.toFixed(1)} / 2.0`;
-                document.getElementById('scoreTestB').textContent = `${scoreB.toFixed(1)} / 2.0`;
-                document.getElementById('scoreShort').textContent = `${sShort.toFixed(1)} / 3.6`;
-                document.getElementById('scoreProblems').textContent = `${sProb.toFixed(1)} / 2.4`;
-
-                const fb = document.getElementById('gradeFeedback');
-                if (total >= 9) { fb.textContent = '¡Excelente! Dominas el temario.'; fb.className = 'text-sm font-bold mt-1 text-emerald-600'; }
-                else if (total >= 7) { fb.textContent = '¡Muy buen trabajo!'; fb.className = 'text-sm font-bold mt-1 text-teal-600'; }
-                else if (total >= 5) { fb.textContent = 'Aprobado. Repasa los fallos.'; fb.className = 'text-sm font-bold mt-1 text-amber-600'; }
-                else { fb.textContent = 'Necesitas refuerzo. Prueba de nuevo.'; fb.className = 'text-sm font-bold mt-1 text-rose-600'; }
-            };
-
-            activeExamData.short.concat(activeExamData.problems).forEach(q => {
-                document.getElementById(`score_${q.id}`).onchange = updateSelf;
-            });
-
-            updateSelf();
-            document.getElementById('resultsBanner').classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        // ==================== GUARDADO LOCAL ====================
-        function getScores() {
-            try { return JSON.parse(localStorage.getItem('examScoresV2') || '[]'); }
-            catch { return []; }
-        }
-
-        function saveScore(total) {
-            const scores = getScores();
-            scores.unshift({
-                subject: currentSubject,
-                difficulty: currentDifficulty,
-                score: parseFloat(total.toFixed(1)),
-                date: new Date().toLocaleString('es-ES')
-            });
-            if (scores.length > 30) scores.length = 30;
-            localStorage.setItem('examScoresV2', JSON.stringify(scores));
-        }
-
-        function saveAndReturnHome() {
-            const total = parseFloat(document.getElementById('finalScoreDisplay').textContent);
-            saveScore(total);
-            document.getElementById('examScreen').classList.add('hidden');
-            document.getElementById('subjectScreen').classList.remove('hidden');
-            renderHistory();
-        }
-
-        function renderHistory() {
-            const list = document.getElementById('historyList');
-            const scores = getScores();
-            if (scores.length === 0) {
-                list.innerHTML = '<p class="text-slate-400 italic">Aún no hay exámenes guardados en este dispositivo.</p>';
-                return;
-            }
-            list.innerHTML = scores.slice(0, 10).map(s => {
-                const subj = s.subject === 'bio' ? 'Biología' : 'Matemáticas';
-                const diff = { easy: 'Fácil', medium: 'Medio', hard: 'Difícil' }[s.difficulty] || s.difficulty;
-                const color = s.score >= 7 ? 'text-emerald-600' : s.score >= 5 ? 'text-amber-600' : 'text-rose-600';
-                return `<div class="flex justify-between items-center py-1 border-b border-slate-100 last:border-0">
-                    <span>${subj} · ${diff} · <span class="text-xs text-slate-400">${s.date}</span></span>
-                    <span class="font-bold ${color}">${s.score.toFixed(1)} / 10</span>
-                </div>`;
-            }).join('');
-        }
-
-        function clearHistory() {
-            if (confirm('¿Borrar todo el historial de este dispositivo?')) {
-                localStorage.removeItem('examScoresV2');
-                renderHistory();
-            }
-        }
-
-        window.onload = function () { renderHistory(); };
-    </script>
+window.onload=()=>renderHistory();
+</script>
 </body>
 </html>
