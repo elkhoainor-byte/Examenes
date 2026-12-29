@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simulador de Exámenes - Matemáticas y Biología</title>
+    <title>Simulador de Exámenes - Matemáticas</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -11,18 +11,18 @@
         .custom-scrollbar::-webkit-scrollbar { width: 6px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-        .fade-in { animation: fadeIn 0.4s ease-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeIn 0.35s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
-    <!-- PANTALLA ASIGNATURA -->
+    <!-- PANTALLA INICIAL -->
     <div id="subjectScreen" class="min-h-screen flex flex-col">
         <header class="bg-gradient-to-r from-indigo-700 via-violet-600 to-indigo-800 text-white shadow-lg">
             <div class="max-w-5xl mx-auto px-4 py-6 text-center">
                 <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">Simulador de Exámenes</h1>
-                <p class="mt-2 text-indigo-100">Elige la asignatura para comenzar</p>
+                <p class="mt-2 text-indigo-100">Elige la asignatura</p>
             </div>
         </header>
         <main class="flex-grow flex items-center justify-center px-4 py-12">
@@ -40,7 +40,7 @@
                         <svg class="w-9 h-9 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                     </div>
                     <h2 class="text-2xl font-extrabold text-slate-900 mb-2">Matemáticas</h2>
-                    <p class="text-slate-500 text-sm">Geometría · Áreas · Volúmenes · Pitágoras</p>
+                    <p class="text-slate-500 text-sm">Geometría · Áreas · Volúmenes</p>
                     <div class="mt-6 text-indigo-600 font-semibold text-sm">Empezar →</div>
                 </button>
             </div>
@@ -56,19 +56,17 @@
         </div>
     </div>
 
-    <!-- PANTALLA EN OBRAS (BIOLOGÍA) -->
+    <!-- BIOLOGÍA EN OBRAS -->
     <div id="bioUnderConstruction" class="hidden min-h-screen flex flex-col items-center justify-center bg-slate-50 px-4">
         <div class="bg-white rounded-3xl shadow-xl border border-slate-200 p-10 max-w-lg text-center">
             <div class="text-6xl mb-6">🚧</div>
             <h2 class="text-2xl font-extrabold text-slate-900 mb-3">Biología – En obras</h2>
-            <p class="text-slate-600 mb-6">Estoy trabajando en el contenido de Biología.<br>Vuelve pronto, ¡estará listo muy pronto!</p>
-            <button onclick="backToSubjectFromBio()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3 rounded-xl">
-                ← Volver al inicio
-            </button>
+            <p class="text-slate-600 mb-6">Estoy trabajando en ello...<br>Vuelve pronto.</p>
+            <button onclick="backToSubjectFromBio()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3 rounded-xl">← Volver al inicio</button>
         </div>
     </div>
 
-    <!-- PANTALLA DIFICULTAD (solo Matemáticas) -->
+    <!-- DIFICULTAD -->
     <div id="difficultyScreen" class="hidden min-h-screen flex flex-col">
         <header class="bg-gradient-to-r from-slate-800 to-slate-900 text-white shadow-lg">
             <div class="max-w-4xl mx-auto px-4 py-5 flex items-center justify-between">
@@ -81,29 +79,29 @@
             <div class="max-w-3xl w-full grid grid-cols-1 md:grid-cols-3 gap-6">
                 <button onclick="startExam('easy')" class="bg-white rounded-2xl shadow-md border-2 border-transparent hover:border-emerald-400 p-6 text-center transition-all hover:shadow-lg hover:-translate-y-1">
                     <div class="text-4xl mb-3">🌱</div>
-                    <h3 class="text-xl font-extrabold text-slate-900">Fácil</h3>
-                    <p class="text-sm text-slate-500 mt-2">Fórmulas básicas + apuntes</p>
+                    <h3 class="text-xl font-extrabold">Fácil</h3>
+                    <p class="text-sm text-slate-500 mt-2">Incluye apuntes de fórmulas</p>
                 </button>
                 <button onclick="startExam('medium')" class="bg-white rounded-2xl shadow-md border-2 border-transparent hover:border-amber-400 p-6 text-center transition-all hover:shadow-lg hover:-translate-y-1">
                     <div class="text-4xl mb-3">⚖️</div>
-                    <h3 class="text-xl font-extrabold text-slate-900">Medio</h3>
-                    <p class="text-sm text-slate-500 mt-2">Cálculos con varios pasos</p>
+                    <h3 class="text-xl font-extrabold">Medio</h3>
+                    <p class="text-sm text-slate-500 mt-2">Varios pasos de cálculo</p>
                 </button>
                 <button onclick="startExam('hard')" class="bg-white rounded-2xl shadow-md border-2 border-transparent hover:border-rose-400 p-6 text-center transition-all hover:shadow-lg hover:-translate-y-1">
                     <div class="text-4xl mb-3">🔥</div>
-                    <h3 class="text-xl font-extrabold text-slate-900">Difícil</h3>
+                    <h3 class="text-xl font-extrabold">Difícil</h3>
                     <p class="text-sm text-slate-500 mt-2">Problemas más elaborados</p>
                 </button>
             </div>
         </main>
     </div>
 
-    <!-- PANTALLA EXAMEN -->
+    <!-- EXAMEN -->
     <div id="examScreen" class="hidden min-h-screen flex flex-col">
         <header class="bg-gradient-to-r from-teal-700 via-emerald-600 to-teal-800 text-white shadow-lg sticky top-0 z-50">
-            <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
+            <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
                 <div>
-                    <h1 id="examTitle" class="text-xl md:text-2xl font-extrabold">Examen de Matemáticas</h1>
+                    <h1 class="text-xl md:text-2xl font-extrabold">Examen de Matemáticas</h1>
                     <p id="examSubtitle" class="text-xs md:text-sm text-emerald-100 font-medium"></p>
                 </div>
                 <div class="flex items-center space-x-3">
@@ -116,25 +114,23 @@
             </div>
         </header>
 
-        <main class="max-w-6xl mx-auto px-4 py-6 flex-grow w-full">
+        <main class="max-w-5xl mx-auto px-4 py-6 flex-grow w-full">
 
-            <!-- RECUADRO APUNTES (solo Fácil) -->
+            <!-- APUNTES (solo Fácil) -->
             <div id="formulaBox" class="hidden mb-6 fade-in">
                 <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-5 shadow-sm">
                     <div class="flex items-center gap-2 mb-4">
                         <span class="bg-indigo-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">APUNTES</span>
-                        <h3 class="font-extrabold text-indigo-900 text-lg">Fórmulas de Geometría (Fácil)</h3>
+                        <h3 class="font-extrabold text-indigo-900 text-lg">Fórmulas de Geometría</h3>
                     </div>
-                    <div class="bg-white rounded-xl p-4 mb-4 border border-indigo-100">
+                    <div class="bg-white rounded-xl p-4 mb-4 border border-indigo-100 text-sm">
                         <h4 class="font-bold text-indigo-800 mb-2">Teorema de Pitágoras</h4>
-                        <p class="text-sm text-slate-700 mb-1">Solo en <strong>triángulos rectángulos</strong>.</p>
-                        <ul class="text-sm text-slate-700 space-y-1">
-                            <li><strong>Hipotenusa</strong> (lado largo, enfrente del 90°): <code class="bg-slate-100 px-1.5 py-0.5 rounded">a = √(b² + c²)</code></li>
-                            <li><strong>Cateto</strong> (lado corto, pegado al 90°): <code class="bg-slate-100 px-1.5 py-0.5 rounded">b = √(a² − c²)</code></li>
-                        </ul>
+                        <p class="mb-1">Solo en <strong>triángulos rectángulos</strong>.</p>
+                        <p><strong>Hipotenusa</strong> (lado largo, enfrente de 90°): <code class="bg-slate-100 px-1.5 py-0.5 rounded">a = √(b² + c²)</code></p>
+                        <p><strong>Cateto</strong> (lado corto, pegado a 90°): <code class="bg-slate-100 px-1.5 py-0.5 rounded">b = √(a² − c²)</code></p>
                     </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-sm border-collapse">
+                    <div class="overflow-x-auto text-sm">
+                        <table class="w-full border-collapse">
                             <thead>
                                 <tr class="bg-indigo-100 text-indigo-900">
                                     <th class="text-left p-2.5 rounded-tl-lg font-bold">Cuerpo</th>
@@ -142,41 +138,37 @@
                                     <th class="text-left p-2.5 rounded-tr-lg font-bold">Volumen</th>
                                 </tr>
                             </thead>
-                            <tbody class="bg-white text-slate-700">
-                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Cuadrado</td><td class="p-2.5">lado²</td><td class="p-2.5 text-slate-400">—</td></tr>
+                            <tbody class="bg-white">
+                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Cuadrado</td><td class="p-2.5">lado × lado</td><td class="p-2.5 text-slate-400">—</td></tr>
                                 <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Rectángulo</td><td class="p-2.5">base × altura</td><td class="p-2.5 text-slate-400">—</td></tr>
                                 <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Triángulo</td><td class="p-2.5">(base × altura)/2</td><td class="p-2.5 text-slate-400">—</td></tr>
-                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Rombo / Romboide</td><td class="p-2.5">(D×d)/2  ó  base×altura</td><td class="p-2.5 text-slate-400">—</td></tr>
-                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Trapecio</td><td class="p-2.5">((B+b)×h)/2</td><td class="p-2.5 text-slate-400">—</td></tr>
+                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Romboide</td><td class="p-2.5">base × altura</td><td class="p-2.5 text-slate-400">—</td></tr>
+                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Rombo</td><td class="p-2.5">(Diagonal mayor × Diagonal menor)/2</td><td class="p-2.5 text-slate-400">—</td></tr>
+                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Trapecio</td><td class="p-2.5">((Base mayor + Base menor) × altura)/2</td><td class="p-2.5 text-slate-400">—</td></tr>
                                 <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Polígono regular</td><td class="p-2.5">(Perímetro × apotema)/2</td><td class="p-2.5 text-slate-400">—</td></tr>
-                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Circunferencia</td><td class="p-2.5">2πr</td><td class="p-2.5 text-slate-400">—</td></tr>
-                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Círculo</td><td class="p-2.5">πr²</td><td class="p-2.5 text-slate-400">—</td></tr>
-                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Prisma</td><td class="p-2.5">2·Ab + Al</td><td class="p-2.5">Ab × h</td></tr>
-                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Pirámide</td><td class="p-2.5">Ab + Al</td><td class="p-2.5">(Ab × h)/3</td></tr>
-                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Cilindro</td><td class="p-2.5">2πrh + 2πr²</td><td class="p-2.5">πr²h</td></tr>
-                                <tr><td class="p-2.5 font-medium">Cono</td><td class="p-2.5">πrg + πr²</td><td class="p-2.5">(πr²h)/3</td></tr>
+                                <tr class="border-b border-indigo-50 bg-slate-50"><td colspan="3" class="p-2.5 text-xs text-slate-600">* Perímetro = suma de todos los lados exteriores<br>* En un hexágono regular: Radio = Lado SIEMPRE</td></tr>
+                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Circunferencia</td><td class="p-2.5">2 × π × radio</td><td class="p-2.5 text-slate-400">—</td></tr>
+                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Círculo</td><td class="p-2.5">π × radio²</td><td class="p-2.5 text-slate-400">—</td></tr>
+                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Prisma</td><td class="p-2.5">2 × Área base + Área lateral</td><td class="p-2.5">Área base × altura</td></tr>
+                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Pirámide</td><td class="p-2.5">Área base + Área lateral</td><td class="p-2.5">(Área base × altura)/3</td></tr>
+                                <tr class="border-b border-indigo-50"><td class="p-2.5 font-medium">Cilindro</td><td class="p-2.5">2πr × h + 2πr²</td><td class="p-2.5">π × radio² × altura</td></tr>
+                                <tr><td class="p-2.5 font-medium">Cono</td><td class="p-2.5">π × radio × generatriz + π × radio²</td><td class="p-2.5">(π × radio² × altura)/3</td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
             </div>
 
-            <!-- RESULTS -->
+            <!-- RESULTADOS -->
             <div id="resultsBanner" class="hidden bg-white p-6 rounded-2xl shadow-lg border border-slate-200 mb-6 fade-in">
                 <div class="flex flex-col md:flex-row items-center justify-between gap-6">
                     <div>
-                        <span class="text-xs uppercase font-bold text-slate-400 tracking-wider">Resultado Global</span>
+                        <span class="text-xs uppercase font-bold text-slate-400 tracking-wider">Resultado</span>
                         <div class="flex items-baseline space-x-2 mt-1">
                             <h2 id="finalScoreDisplay" class="text-4xl font-extrabold text-slate-900">0.0</h2>
                             <span class="text-lg font-bold text-slate-400">/ 10.0</span>
                         </div>
                         <p id="gradeFeedback" class="text-sm font-medium mt-1 text-slate-600"></p>
-                    </div>
-                    <div class="grid grid-cols-2 gap-3 w-full md:w-auto text-center text-xs">
-                        <div class="bg-slate-50 p-3 rounded-xl border"><span class="block text-slate-400 font-semibold">Test A</span><span id="scoreTestA" class="font-extrabold text-sm">0 / 2.0</span></div>
-                        <div class="bg-slate-50 p-3 rounded-xl border"><span class="block text-slate-400 font-semibold">Test B</span><span id="scoreTestB" class="font-extrabold text-sm">0 / 2.0</span></div>
-                        <div class="bg-slate-50 p-3 rounded-xl border"><span class="block text-slate-400 font-semibold">Cortas</span><span id="scoreShort" class="font-extrabold text-sm">0 / 3.6</span></div>
-                        <div class="bg-slate-50 p-3 rounded-xl border"><span class="block text-slate-400 font-semibold">Problemas</span><span id="scoreProblems" class="font-extrabold text-sm">0 / 2.4</span></div>
                     </div>
                 </div>
                 <div class="mt-5 flex flex-wrap gap-3">
@@ -185,38 +177,13 @@
                 </div>
             </div>
 
+            <!-- LISTA CONTINUA DE PROBLEMAS -->
             <form id="examForm" onsubmit="event.preventDefault(); evaluateExam();" class="space-y-6">
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                    <div class="border-b border-slate-100 pb-4 mb-6 flex justify-between items-center">
-                        <div><span class="text-xs font-bold text-emerald-600 uppercase">Parte I</span><h2 class="text-lg font-extrabold">Test A (2.0 pts)</h2></div>
-                        <span class="text-xs text-slate-400">5 preguntas × 0.4</span>
-                    </div>
-                    <div id="testAContainer" class="space-y-6"></div>
-                </div>
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                    <div class="border-b border-slate-100 pb-4 mb-6 flex justify-between items-center">
-                        <div><span class="text-xs font-bold text-emerald-600 uppercase">Parte II</span><h2 class="text-lg font-extrabold">Test B (2.0 pts)</h2></div>
-                        <span class="text-xs text-slate-400">5 preguntas × 0.4</span>
-                    </div>
-                    <div id="testBContainer" class="space-y-6"></div>
-                </div>
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                    <div class="border-b border-slate-100 pb-4 mb-6 flex justify-between items-center">
-                        <div><span class="text-xs font-bold text-emerald-600 uppercase">Parte III</span><h2 class="text-lg font-extrabold">Preguntas cortas (3.6 pts)</h2></div>
-                        <span class="text-xs text-slate-400">3 × 1.2</span>
-                    </div>
-                    <div id="shortQuestionsContainer" class="space-y-6"></div>
-                </div>
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                    <div class="border-b border-slate-100 pb-4 mb-6 flex justify-between items-center">
-                        <div><span class="text-xs font-bold text-emerald-600 uppercase">Parte IV</span><h2 class="text-lg font-extrabold">Problemas (2.4 pts)</h2></div>
-                        <span class="text-xs text-slate-400">2 × 1.2</span>
-                    </div>
-                    <div id="problemsContainer" class="space-y-8"></div>
-                </div>
+                <div id="problemsContainer" class="space-y-6"></div>
+
                 <div class="flex justify-end pt-4 pb-12">
-                    <button type="submit" class="w-full md:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base px-8 py-4 rounded-xl shadow-lg flex items-center justify-center space-x-2">
-                        <span>Finalizar y Corregir</span>
+                    <button type="submit" class="w-full md:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base px-8 py-4 rounded-xl shadow-lg">
+                        Finalizar Examen y Corregir
                     </button>
                 </div>
             </form>
@@ -225,126 +192,244 @@
 
 <script>
 // ==================== ESTADO ====================
-let currentSubject = null;
 let currentDifficulty = null;
-let activeExamData = { testA: [], testB: [], short: [], problems: [] };
+let activeProblems = [];
 let timerInterval = null;
 let secondsRemaining = 50 * 60;
 let usedIds = new Set();
 
-// ==================== BANCOS MATEMÁTICAS ====================
-// Test A (opción múltiple) – Fácil / Medio / Difícil
-const mathTestA = [
-    // Fácil
-    { id:"mta1", difficulty:"easy", question:"Calcula la hipotenusa de un triángulo rectángulo cuyos catetos miden 6 cm y 8 cm.", options:["10 cm","12 cm","14 cm","9 cm"], correctText:"10 cm", explanation:"√(6²+8²)=√(36+64)=√100=10 cm" },
-    { id:"mta2", difficulty:"easy", question:"Área de un trapecio con bases 20 m y 12 m y altura 8 m:", options:["128 m²","160 m²","96 m²","256 m²"], correctText:"128 m²", explanation:"((20+12)×8)/2 = 128 m²" },
-    { id:"mta3", difficulty:"easy", question:"Área de una mesa redonda de diámetro 1,4 m (π=3,14):", options:["1,5386 m²","4,84 m²","2,2 m²","0,77 m²"], correctText:"1,5386 m²", explanation:"r=0,7 → πr²=3,14×0,49=1,5386 m²" },
-    { id:"mta4", difficulty:"easy", question:"Si el área de un cubo es 384 cm², ¿cuánto mide la arista?", options:["8 cm","6 cm","10 cm","12 cm"], correctText:"8 cm", explanation:"6a²=384 → a²=64 → a=8 cm" },
-    { id:"mta5", difficulty:"easy", question:"Una escalera de 5 m está apoyada en una pared. El pie está a 3 m de la pared. ¿A qué altura llega?", options:["4 m","3 m","5 m","6 m"], correctText:"4 m", explanation:"√(5²−3²)=√(25−9)=√16=4 m" },
-    // Medio
-    { id:"mta6", difficulty:"medium", question:"Área de un triángulo isósceles de lados iguales 10 cm y base 12 cm:", options:["48 cm²","60 cm²","36 cm²","80 cm²"], correctText:"48 cm²", explanation:"Altura=√(10²−6²)=8 → Área=(12×8)/2=48" },
-    { id:"mta7", difficulty:"medium", question:"Diagonales de un rombo 16 cm y 12 cm. ¿Área?", options:["96 cm²","192 cm²","48 cm²","112 cm²"], correctText:"96 cm²", explanation:"(16×12)/2=96 cm²" },
-    { id:"mta8", difficulty:"medium", question:"Diagonal de una pantalla rectangular 100 cm, base 80 cm. ¿Área?", options:["4800 cm²","6000 cm²","4000 cm²","8000 cm²"], correctText:"4800 cm²", explanation:"Altura=√(100²−80²)=60 → 80×60=4800" },
-    // Difícil
-    { id:"mta9", difficulty:"hard", question:"Un cilindro tiene altura = 4×radio. Área lateral = 72π cm². ¿Radio?", options:["3 cm","4 cm","6 cm","2 cm"], correctText:"3 cm", explanation:"2πrh=72π → 2r·4r=72 → 8r²=72 → r²=9 → r=3" },
-    { id:"mta10", difficulty:"hard", question:"Cono de generatriz 17 cm y área lateral 136π cm². ¿Radio de la base?", options:["8 cm","10 cm","6 cm","4 cm"], correctText:"8 cm", explanation:"πrg=136π → r·17=136 → r=8 cm" }
+// ==================== BANCO DE PROBLEMAS (enunciados EXACTOS) ====================
+const allProblems = [
+    // ========== FÁCIL ==========
+    {
+        id: "p01", difficulty: "easy",
+        question: "Calcula la hipotenusa de un triángulo rectángulo cuyos catetos miden 6 cm y 8 cm.",
+        fields: ["Hipotenusa"]
+    },
+    {
+        id: "p02", difficulty: "easy",
+        question: "Una escalera de 5 metros está apoyada en una pared vertical. Si el pie de la escalera está a 3 metros de la pared, ¿a qué altura llega la escalera?",
+        fields: ["Altura"]
+    },
+    {
+        id: "p03", difficulty: "easy",
+        question: "Calcula el área de una finca con forma de trapecio cuyas bases miden 20 m y 12 m, y cuya altura es de 8 m.",
+        fields: ["Área"]
+    },
+    {
+        id: "p04", difficulty: "easy",
+        question: "Calcula el área de una mesa redonda cuyo diámetro mide 1,4 metros. (Usa pi = 3,14)",
+        fields: ["Área"]
+    },
+    {
+        id: "p05", difficulty: "easy",
+        question: "Halla el área de un triángulo isósceles cuyos lados iguales miden 10 cm y su base mide 12 cm.",
+        fields: ["Área"]
+    },
+    {
+        id: "p06", difficulty: "easy",
+        question: "Las diagonales de una cometa con forma de rombo miden 16 cm y 12 cm. Calcula su área y su perímetro.",
+        fields: ["Área", "Perímetro"]
+    },
+    {
+        id: "p07", difficulty: "easy",
+        question: "La diagonal de una pantalla de televisión rectangular mide 100 cm y su base mide 80 cm. Calcula el área de la pantalla en cm2.",
+        fields: ["Área"]
+    },
+    {
+        id: "p08", difficulty: "easy",
+        question: "Si el área de un cubo es 384 cm2 , ¿cuánto mide la arista? ¿Qué capacidad en litros tiene el cubo?",
+        fields: ["Arista", "Capacidad (litros)"]
+    },
+    {
+        id: "p09", difficulty: "easy",
+        question: "Calcula el área total y el volumen de un cilindro de 3 cm de radio y 10 cm de altura.",
+        fields: ["Área total", "Volumen"]
+    },
+    {
+        id: "p10", difficulty: "easy",
+        question: "Una caja con forma de ortoedro mide 15 cm de largo, 8 cm de ancho y 6 cm de alto. Calcula su volumen y la cantidad de cartón necesaria para construirla (área total)",
+        fields: ["Volumen", "Área total"]
+    },
+    {
+        id: "p11", difficulty: "easy",
+        question: "Calcula el área de una señal de tráfico o baldosa hexagonal regular de 6 cm de lado.",
+        fields: ["Área"]
+    },
+
+    // ========== MEDIO ==========
+    {
+        id: "p12", difficulty: "medium",
+        question: "Calcula el área y el volumen de un prisma regular triangular cuya altura es 6 m y la arista de la base mide 4 m. ¿Cuál es la capacidad del prisma en litros?",
+        fields: ["Área", "Volumen", "Capacidad (litros)"]
+    },
+    {
+        id: "p13", difficulty: "medium",
+        question: "Queremos pintar las paredes y el techo de una habitación de 3 m x 5 m y de 2,4 metros de altura. ¿Qué presupuesto necesitamos si la pintura tiene un rendimiento de 0,8 litros/m2 y se vende en latas de 2 litros que cuestan 5 e cada una.",
+        fields: ["Presupuesto (€)"]
+    },
+    {
+        id: "p14", difficulty: "medium",
+        question: "¿Cuánto tiempo necesitaremos para llenar una piscina olímpica de 50 m x 25 m y 2 m de profundidad, si utilizamos dos bombas que vierten agua a razón de 20 litros/segundo?",
+        fields: ["Tiempo"]
+    },
+    {
+        id: "p15", difficulty: "medium",
+        question: "Calcula el área y el volumen de un prisma hexagonal regular cuya arista lateral mide 12 dm y la arista de la base 1,5 metros.",
+        fields: ["Área", "Volumen"]
+    },
+    {
+        id: "p16", difficulty: "medium",
+        question: "Calcula el área y el volumen de una pirámide octogonal regular sabiendo que la arista de la base mide 10,5 dm, el radio de la base mide 1,7 m y la altura de la pirámide es 150 cm.",
+        fields: ["Área", "Volumen"]
+    },
+    {
+        id: "p17", difficulty: "medium",
+        question: "Calcula la diagonal de un ortoedro de dimensiones 3 x 5 x 2 metros. ¿Cuántos litros caben en su interior?",
+        fields: ["Diagonal", "Capacidad (litros)"]
+    },
+    {
+        id: "p18", difficulty: "medium",
+        question: "Necesitamos cambiar la lona de nuestra tienda de campaña canadiense (suelo incluido) que tiene 1,5 metros de altura, 2 metros de anchura y 3 metros de largo. ¿Cuánta tela necesitaremos?",
+        fields: ["Tela necesaria"]
+    },
+    {
+        id: "p19", difficulty: "medium",
+        question: "Un prisma recto tiene por base un triángulo rectángulo de catetos 6 cm y 8 cm. Su altura es de 10 cm. Calcula la hipotenusa de la base, el volumen y el área total del prisma.",
+        fields: ["Hipotenusa de la base", "Volumen", "Área total"]
+    },
+    {
+        id: "p20", difficulty: "medium",
+        question: "Una pirámide regular de base cuadrada tiene 6 cm de lado en la base y 4 cm de altura. Calcula su apotema (la altura de una cara lateral), su área total y su volumen.",
+        fields: ["Apotema", "Área total", "Volumen"]
+    },
+    {
+        id: "p21", difficulty: "medium",
+        question: "Una pirámide tiene como base un rectángulo de 5 cm x 7 cm y su volumen es de 70 cm3. ¿Cuánto mide su altura?",
+        fields: ["Altura"]
+    },
+    {
+        id: "p22", difficulty: "medium",
+        question: "Una lata de conservas tiene 8 cm de diámetro y 12 cm de altura. ¿Cuántos mililitros caben en ella (1 cm3=1 mL)? ¿Cuántos cm2 de papel necesitamos para la etiqueta que rodea la lata?",
+        fields: ["Capacidad (mL)", "Papel para etiqueta (cm²)"]
+    },
+    {
+        id: "p23", difficulty: "medium",
+        question: "Calcula la generatriz, el área total y el volumen de un cono de 3 cm de radio y 4 cm de altura.",
+        fields: ["Generatriz", "Área total", "Volumen"]
+    },
+    {
+        id: "p24", difficulty: "medium",
+        question: "Un gorro de fiesta con forma de cono tiene 10 cm de radio en la base u 26 cm de generatriz. Calcula su altura y la cantidad de cartulina necesaria para hacerlo (área lateral).",
+        fields: ["Altura", "Cartulina (área lateral)"]
+    },
+    {
+        id: "p25", difficulty: "medium",
+        question: "En un jardín rectangular de 15 m de largo por 10 m de ancho se construye una piscina circular en el centro de 3 m de radio. ¿Qué superficie de césped queda libre alrededor de la piscina?",
+        fields: ["Superficie de césped"]
+    },
+    {
+        id: "p26", difficulty: "medium",
+        question: "Se quiere pintar la fachada triangular de un almacén. Sabemos que el ancho total de la fachada (base) es de 16 metros y que la caída del tejado desde la cumbrera hasta el borde mide 10 metros. Si cada bote de pintura cubre 12 m2, ¿Cuántos botes necesitaremos comprar?",
+        fields: ["Botes de pintura"]
+    },
+
+    // ========== DIFÍCIL ==========
+    {
+        id: "p27", difficulty: "hard",
+        question: "Calcula el área de un dodecaedro cuya arista mide 5 dm sabiendo que el radio de las caras mide 4 dm.",
+        fields: ["Área"]
+    },
+    {
+        id: "p28", difficulty: "hard",
+        question: "La Pirámide de Keops mide aproximadamente 138 metros de altura y unos 230 metros de lado en su base cuadrada. Si el edificio en el que vivo ocupa una superficie de 320 m2 y tiene 5 pisos de altura (aproximadamente 2,7 m. cada piso), ¿cuántas veces cabe mi edificio dentro de la pirámide?",
+        fields: ["Veces que cabe"]
+    },
+    {
+        id: "p29", difficulty: "hard",
+        question: "Una empresa vende tomate frito en latas cilíndricas de 10 cm de altura y 7 cm de diámetro. Si produce 2.000 litros de tomate, cuántas latas necesitará para envasar toda la producción? ¿Cuántos metros cuadrados de papel necesitará para etiquetar completamente la superficie cilíndrica (ojo!, la lateral) de todas las latas?",
+        fields: ["Número de latas", "Papel necesario (m²)"]
+    },
+    {
+        id: "p30", difficulty: "hard",
+        question: "Considera un rectángulo. Si se rota alrededor de cada uno de sus lados, se forman dos cilindros. Razona si estos cilindros son iguales, si tienen el mismo volumen y si la superficie cilíndrica tiene la misma área.",
+        fields: ["Respuesta razonada"]
+    },
+    {
+        id: "p31", difficulty: "hard",
+        question: "Calcula el área total y el volumen de un prisma recto de 65 cm de altura y cuya base es un triángulo rectángulo isósceles:\na) Si los catetos miden 1 metro.\nb) Si la hipotenusa mide 1 metro.",
+        fields: ["a) Área total", "a) Volumen", "b) Área total", "b) Volumen"]
+    },
+    {
+        id: "p32", difficulty: "hard",
+        question: "Calcula el área y el volumen de la una pirámide regular hexagonal sabiendo que la arista de la base mide 8 cm.\na) Si la arista lateral mide 15 cm.\nb) Si la altura de la pirámide mide 15 cm.",
+        fields: ["a) Área", "a) Volumen", "b) Área", "b) Volumen"]
+    },
+    {
+        id: "p33", difficulty: "hard",
+        question: "Calcula el volumen y el área total de un prisma regular hexagonal cuya base tiene 6 cm de lado y cuya altura es de 10 cm.",
+        fields: ["Volumen", "Área total"]
+    },
+    {
+        id: "p34", difficulty: "hard",
+        question: "La diagonal de un ortoedro mide 13 cm. Las aristas de su base miden 3 cm y 4 cm. Calcula la altura, el volumen y el área total del ortoedro.",
+        fields: ["Altura", "Volumen", "Área total"]
+    },
+    {
+        id: "p35", difficulty: "hard",
+        question: "Una pirámide regular de base cuadrada tiene 10 cm de lado en la base y 13 cm de apotema lateral. Calcula su altura, su área total y su volumen.",
+        fields: ["Altura", "Área total", "Volumen"]
+    },
+    {
+        id: "p36", difficulty: "hard",
+        question: "Un octaedro regular tiene 8 cm de arista. Se puede descomponer en dos piramides cuadrangulares regulares iguales. Calcula la altura de cada pirámide, el volumen del octaedro y su área total.",
+        fields: ["Altura de cada pirámide", "Volumen del octaedro", "Área total"]
+    },
+    {
+        id: "p37", difficulty: "hard",
+        question: "Un rectángulo de 5 cm x 12 cm gira alrededor de uno de sus lados y genera un cilindro. Calcula el volumen y el área total de los dos cilindros posibles, según el lado alrededor del que gire. ¿Cuál tiene mayor volumen?",
+        fields: ["Cilindro 1 - Volumen", "Cilindro 1 - Área total", "Cilindro 2 - Volumen", "Cilindro 2 - Área total", "¿Cuál tiene mayor volumen?"]
+    },
+    {
+        id: "p38", difficulty: "hard",
+        question: "Un cilindro tiene una altura igual a 4 veces su radio. Su área lateral es de 72*Pi cm2. Calcula su radio, su altura, su área total y su volumen.",
+        fields: ["Radio", "Altura", "Área total", "Volumen"]
+    },
+    {
+        id: "p39", difficulty: "hard",
+        question: "Un cono tiene una generatriz de 17 cm y un área lateral de 136*pi cm2. Calcula el radio de la base, la altura, el área total y el volumen.",
+        fields: ["Radio", "Altura", "Área total", "Volumen"]
+    },
+    {
+        id: "p40", difficulty: "hard",
+        question: "Un helado está formado por un cono de 3 cm de radio y 10 cm de altura, con una bola de helado semiesférica del mismo radio encima. Calcula el volumen total del helado, suponiendo el cono lleno, y la superficie exterior que se ve (área lateral del cono + superficie de la semiesfera)",
+        fields: ["Volumen total", "Superficie exterior"]
+    }
 ];
-
-const mathTestB = [
-    { id:"mtb1", difficulty:"easy", question:"Volumen de un cilindro de radio 3 cm y altura 10 cm (π≈3,14):", options:["282,6 cm³","94,2 cm³","188,4 cm³","30 cm³"], correctText:"282,6 cm³", explanation:"πr²h=3,14×9×10=282,6" },
-    { id:"mtb2", difficulty:"easy", question:"Área de un círculo de radio 4 cm (π≈3,14):", options:["50,24 cm²","25,12 cm²","12,56 cm²","16 cm²"], correctText:"50,24 cm²", explanation:"πr²=3,14×16=50,24" },
-    { id:"mtb3", difficulty:"easy", question:"Capacidad en litros de un cubo de arista 8 cm:", options:["0,512 L","0,64 L","0,8 L","1 L"], correctText:"0,512 L", explanation:"V=512 cm³=0,512 L" },
-    { id:"mtb4", difficulty:"medium", question:"Prisma de base triángulo rectángulo (catetos 6 y 8 cm) y altura 10 cm. ¿Volumen?", options:["240 cm³","480 cm³","120 cm³","300 cm³"], correctText:"240 cm³", explanation:"Ab=(6×8)/2=24 → V=24×10=240" },
-    { id:"mtb5", difficulty:"medium", question:"Pirámide de base rectangular 5×7 cm y volumen 70 cm³. ¿Altura?", options:["6 cm","4 cm","5 cm","10 cm"], correctText:"6 cm", explanation:"V=(Ab·h)/3 → 70=(35·h)/3 → h=6" },
-    { id:"mtb6", difficulty:"medium", question:"Área total de un cilindro de radio 3 cm y altura 10 cm (deja en función de π):", options:["78π cm²","60π cm²","48π cm²","90π cm²"], correctText:"78π cm²", explanation:"2πrh+2πr²=60π+18π=78π" },
-    { id:"mtb7", difficulty:"hard", question:"Ortoedro de diagonal 13 cm y base 3×4 cm. ¿Altura?", options:["12 cm","5 cm","9 cm","10 cm"], correctText:"12 cm", explanation:"√(3²+4²+h²)=13 → 9+16+h²=169 → h²=144 → h=12" },
-    { id:"mtb8", difficulty:"hard", question:"Pirámide regular de base cuadrada lado 10 cm y apotema lateral 13 cm. ¿Altura de la pirámide?", options:["12 cm","√119 cm","5 cm","√69 cm"], correctText:"12 cm", explanation:"Apotema de la base=5. Por Pitágoras: h=√(13²−5²)=√(169−25)=√144=12" }
-];
-
-// ==================== PREGUNTAS CORTAS Y PROBLEMAS (los que enviaste) ====================
-const mathShort = [
-    // Fácil
-    { id:"ms1", difficulty:"easy", title:"Pitágoras – hipotenusa", question:"Calcula la hipotenusa de un triángulo rectángulo cuyos catetos miden 6 cm y 8 cm.", guideAnswer:"√(6²+8²)=√(36+64)=√100=10 cm" },
-    { id:"ms2", difficulty:"easy", title:"Escalera y pared", question:"Una escalera de 5 metros está apoyada en una pared vertical. Si el pie de la escalera está a 3 metros de la pared, ¿a qué altura llega la escalera?", guideAnswer:"√(5²−3²)=√(25−9)=√16=4 m" },
-    { id:"ms3", difficulty:"easy", title:"Área trapecio", question:"Calcula el área de una finca con forma de trapecio cuyas bases miden 20 m y 12 m, y cuya altura es de 8 m.", guideAnswer:"((20+12)×8)/2 = 128 m²" },
-    { id:"ms4", difficulty:"easy", title:"Área círculo", question:"Calcula el área de una mesa redonda cuyo diámetro mide 1,4 metros. (Usa π = 3,14)", guideAnswer:"r=0,7 m → Área=3,14×0,7²=3,14×0,49=1,5386 m²" },
-    { id:"ms5", difficulty:"easy", title:"Área triángulo isósceles", question:"Halla el área de un triángulo isósceles cuyos lados iguales miden 10 cm y su base mide 12 cm.", guideAnswer:"Altura=√(10²−6²)=8 cm → Área=(12×8)/2=48 cm²" },
-    { id:"ms6", difficulty:"easy", title:"Rombo (cometa)", question:"Las diagonales de una cometa con forma de rombo miden 16 cm y 12 cm. Calcula su área y su perímetro.", guideAnswer:"Área=(16×12)/2=96 cm²\nLado=√(8²+6²)=10 cm → Perímetro=40 cm" },
-    { id:"ms7", difficulty:"easy", title:"Pantalla TV", question:"La diagonal de una pantalla de televisión rectangular mide 100 cm y su base mide 80 cm. Calcula el área de la pantalla en cm².", guideAnswer:"Altura=√(100²−80²)=60 cm → Área=80×60=4800 cm²" },
-    { id:"ms8", difficulty:"easy", title:"Cubo – arista y capacidad", question:"Si el área de un cubo es 384 cm², ¿cuánto mide la arista? ¿Qué capacidad en litros tiene el cubo?", guideAnswer:"6a²=384 → a²=64 → a=8 cm\nV=512 cm³=0,512 litros" },
-    { id:"ms9", difficulty:"easy", title:"Cilindro simple", question:"Calcula el área total y el volumen de un cilindro de 3 cm de radio y 10 cm de altura.", guideAnswer:"Área total=2πrh+2πr²=60π+18π=78π cm²\nVolumen=πr²h=90π cm³" },
-    { id:"ms10", difficulty:"easy", title:"Ortoedro caja", question:"Una caja con forma de ortoedro mide 15 cm de largo, 8 cm de ancho y 6 cm de alto. Calcula su volumen y la cantidad de cartón necesaria para construirla (área total).", guideAnswer:"V=15×8×6=720 cm³\nÁrea total=2(15×8+15×6+8×6)=2(120+90+48)=516 cm²" },
-
-    // Medio
-    { id:"ms11", difficulty:"medium", title:"Prisma triangular", question:"Calcula el área y el volumen de un prisma regular triangular cuya altura es 6 m y la arista de la base mide 4 m. ¿Cuál es la capacidad del prisma en litros?", guideAnswer:"Ab=(√3/4)×16=4√3 m²\nÁrea total=2·4√3 + 3·4·6 = 8√3 + 72 m²\nV=4√3·6=24√3 m³ ≈ 41,57 m³ = 41570 litros" },
-    { id:"ms12", difficulty:"medium", title:"Pintar habitación", question:"Queremos pintar las paredes y el techo de una habitación de 3 m × 5 m y de 2,4 m de altura. ¿Qué presupuesto necesitamos si la pintura tiene un rendimiento de 0,8 litros/m² y se vende en latas de 2 litros que cuestan 5 € cada una?", guideAnswer:"Paredes: 2·(3+5)·2,4=38,4 m²\nTecho: 15 m² → Total=53,4 m²\nLitros=53,4×0,8=42,72 L → Latas=22 → Coste=110 €" },
-    { id:"ms13", difficulty:"medium", title:"Piscina olímpica", question:"¿Cuánto tiempo necesitaremos para llenar una piscina olímpica de 50 m × 25 m y 2 m de profundidad, si utilizamos dos bombas que vierten agua a razón de 20 litros/segundo?", guideAnswer:"V=50×25×2=2500 m³=2.500.000 L\nCaudal=40 L/s → Tiempo=2.500.000/40=62500 s ≈ 17 h 21 min" },
-    { id:"ms14", difficulty:"medium", title:"Prisma hexagonal", question:"Calcula el área y el volumen de un prisma hexagonal regular cuya arista lateral mide 12 dm y la arista de la base 1,5 m.", guideAnswer:"Convertir: 12 dm=1,2 m\nAb=(3√3/2)·(1,5)²≈5,85 m²\nAl=6·1,5·1,2=10,8 m² → At≈22,5 m²\nV≈5,85·1,2≈7,02 m³" },
-    { id:"ms15", difficulty:"medium", title:"Pirámide octogonal", question:"Calcula el área y el volumen de una pirámide octogonal regular sabiendo que la arista de la base mide 10,5 dm, el radio de la base mide 1,7 m y la altura de la pirámide es 150 cm.", guideAnswer:"10,5 dm=1,05 m; h=1,5 m\nAb≈8·(1,05·1,7)/2≈7,14 m²\nV=(7,14·1,5)/3≈3,57 m³" },
-    { id:"ms16", difficulty:"medium", title:"Diagonal ortoedro", question:"Calcula la diagonal de un ortoedro de dimensiones 3 × 5 × 2 metros. ¿Cuántos litros caben en su interior?", guideAnswer:"d=√(9+25+4)=√38≈6,16 m\nV=30 m³=30.000 litros" },
-    { id:"ms17", difficulty:"medium", title:"Tienda canadiense", question:"Necesitamos cambiar la lona de nuestra tienda de campaña canadiense (suelo incluido) que tiene 1,5 m de altura, 2 m de anchura y 3 m de largo. ¿Cuánta tela necesitaremos?", guideAnswer:"Dos triángulos: 2·(2×1,5)/2=3 m²\nDos rectángulos laterales: 2·(3×√(1²+1,5²))≈2·3·1,8=10,8 m²\nSuelo:6 m² → Total≈19,8 m²" },
-    { id:"ms18", difficulty:"medium", title:"Prisma base triángulo rectángulo", question:"Un prisma recto tiene por base un triángulo rectángulo de catetos 6 cm y 8 cm. Su altura es de 10 cm. Calcula la hipotenusa de la base, el volumen y el área total del prisma.", guideAnswer:"Hipotenusa=10 cm\nV=(6·8/2)·10=240 cm³\nAt=2·24 + (6+8+10)·10=48+240=288 cm²" },
-    { id:"ms19", difficulty:"medium", title:"Pirámide cuadrada – apotema", question:"Una pirámide regular de base cuadrada tiene 6 cm de lado en la base y 4 cm de altura. Calcula su apotema (la altura de una cara lateral), su área total y su volumen.", guideAnswer:"Apotema de la base=3 → apotema lateral=√(4²+3²)=5 cm\nAl=4·(6·5)/2=60 cm² → At=36+60=96 cm²\nV=(36·4)/3=48 cm³" },
-    { id:"ms20", difficulty:"medium", title:"Lata de conservas", question:"Una lata de conservas tiene 8 cm de diámetro y 12 cm de altura. ¿Cuántos mililitros caben en ella (1 cm³=1 mL)? ¿Cuántos cm² de papel necesitamos para la etiqueta que rodea la lata?", guideAnswer:"r=4 → V=π·16·12=192π ≈ 603 mL\nEtiqueta (área lateral)=2πrh=96π ≈ 301,6 cm²" },
-
-    // Difícil
-    { id:"ms21", difficulty:"hard", title:"Dodecaedro", question:"Calcula el área de un dodecaedro cuya arista mide 5 dm sabiendo que el radio de las caras mide 4 dm.", guideAnswer:"12 caras pentagonales. Área de una cara≈(5·5·4)/2=50 dm² → Área total≈600 dm²" },
-    { id:"ms22", difficulty:"hard", title:"Pirámide de Keops", question:"La Pirámide de Keops mide aproximadamente 138 m de altura y unos 230 m de lado en su base cuadrada. Si el edificio en el que vivo ocupa una superficie de 320 m² y tiene 5 pisos de altura (aproximadamente 2,7 m cada piso), ¿cuántas veces cabe mi edificio dentro de la pirámide?", guideAnswer:"V_pirámide=(230²·138)/3≈2.430.600 m³\nV_edificio=320·13,5=4320 m³\nVeces≈562" },
-    { id:"ms23", difficulty:"hard", title:"Latas de tomate", question:"Una empresa vende tomate frito en latas cilíndricas de 10 cm de altura y 7 cm de diámetro. Si produce 2.000 litros de tomate, ¿cuántas latas necesitará? ¿Cuántos m² de papel necesitará para etiquetar la superficie lateral de todas las latas?", guideAnswer:"V_lata=π·(3,5)²·10≈384,8 cm³=0,3848 L\nLatas≈5198\nÁrea lateral una=2π·3,5·10≈219,9 cm² → Total≈114,3 m²" },
-    { id:"ms24", difficulty:"hard", title:"Rectángulo que gira", question:"Considera un rectángulo. Si se rota alrededor de cada uno de sus lados, se forman dos cilindros. Razona si estos cilindros son iguales, si tienen el mismo volumen y si la superficie cilíndrica tiene la misma área.", guideAnswer:"No son iguales. Volúmenes distintos (el de mayor radio tiene más volumen). Áreas laterales también distintas." },
-    { id:"ms25", difficulty:"hard", title:"Prisma base triángulo isósceles", question:"Calcula el área total y el volumen de un prisma recto de 65 cm de altura y cuya base es un triángulo rectángulo isósceles:\na) Si los catetos miden 1 m.\nb) Si la hipotenusa mide 1 m.", guideAnswer:"a) Catetos=100 cm → Ab=5000 cm² → V=325000 cm³\nAt=2·5000+(100+100+141,4)·65≈28311 cm²\nb) Catetos=√2/2 m ≈70,7 cm → cálculos análogos" },
-    { id:"ms26", difficulty:"hard", title:"Pirámide hexagonal", question:"Calcula el área y el volumen de una pirámide regular hexagonal sabiendo que la arista de la base mide 8 cm.\na) Si la arista lateral mide 15 cm.\nb) Si la altura de la pirámide mide 15 cm.", guideAnswer:"Ab=(3√3/2)·64≈166,3 cm²\na) Apotema lateral≈√(15²−(4√3)²)≈13,75 → Al≈330 → At≈496 cm²\nb) V=(166,3·15)/3≈831,5 cm³" },
-    { id:"ms27", difficulty:"hard", title:"Cono + generatriz", question:"Calcula la generatriz, el área total y el volumen de un cono de 3 cm de radio y 4 cm de altura.", guideAnswer:"g=√(3²+4²)=5 cm\nAt=π·3·5+π·9=24π cm²\nV=(π·9·4)/3=12π cm³" },
-    { id:"ms28", difficulty:"hard", title:"Gorro de fiesta", question:"Un gorro de fiesta con forma de cono tiene 10 cm de radio en la base y 26 cm de generatriz. Calcula su altura y la cantidad de cartulina necesaria para hacerlo (área lateral).", guideAnswer:"h=√(26²−10²)=√576=24 cm\nÁrea lateral=π·10·26=260π cm²" },
-    { id:"ms29", difficulty:"hard", title:"Prisma hexagonal regular", question:"Calcula el volumen y el área total de un prisma regular hexagonal cuya base tiene 6 cm de lado y cuya altura es de 10 cm.", guideAnswer:"Ab=(3√3/2)·36≈93,53 cm²\nV≈935,3 cm³\nAt=2·93,53+6·6·10≈547 cm²" },
-    { id:"ms30", difficulty:"hard", title:"Ortoedro diagonal 13", question:"La diagonal de un ortoedro mide 13 cm. Las aristas de su base miden 3 cm y 4 cm. Calcula la altura, el volumen y el área total del ortoedro.", guideAnswer:"h=12 cm\nV=3·4·12=144 cm³\nAt=2(12+36+48)=192 cm²" },
-    { id:"ms31", difficulty:"hard", title:"Pirámide apotema 13", question:"Una pirámide regular de base cuadrada tiene 10 cm de lado en la base y 13 cm de apotema lateral. Calcula su altura, su área total y su volumen.", guideAnswer:"h=12 cm\nAl=4·(10·13)/2=260 → At=100+260=360 cm²\nV=(100·12)/3=400 cm³" },
-    { id:"ms32", difficulty:"hard", title:"Octaedro regular", question:"Un octaedro regular tiene 8 cm de arista. Se puede descomponer en dos pirámides cuadrangulares regulares iguales. Calcula la altura de cada pirámide, el volumen del octaedro y su área total.", guideAnswer:"Altura de cada pirámide=√(8²−(4√2)²)=√32=4√2 cm\nV_octaedro=(√2/3)·a³≈241,4 cm³\nÁrea total=2√3·a²≈221,7 cm²" },
-    { id:"ms33", difficulty:"hard", title:"Rectángulo que genera cilindros", question:"Un rectángulo de 5 cm × 12 cm gira alrededor de uno de sus lados y genera un cilindro. Calcula el volumen y el área total de los dos cilindros posibles. ¿Cuál tiene mayor volumen?", guideAnswer:"Gira 5: r=5, h=12 → V=300π, At=170π\nGira 12: r=12, h=5 → V=720π, At=408π\nMayor volumen: el segundo" },
-    { id:"ms34", difficulty:"hard", title:"Cilindro altura=4r", question:"Un cilindro tiene una altura igual a 4 veces su radio. Su área lateral es de 72π cm². Calcula su radio, su altura, su área total y su volumen.", guideAnswer:"r=3 cm, h=12 cm\nAt=90π cm²\nV=108π cm³" },
-    { id:"ms35", difficulty:"hard", title:"Cono generatriz 17", question:"Un cono tiene una generatriz de 17 cm y un área lateral de 136π cm². Calcula el radio de la base, la altura, el área total y el volumen.", guideAnswer:"r=8 cm, h=15 cm\nAt=200π cm²\nV=320π cm³" },
-    { id:"ms36", difficulty:"hard", title:"Helado (cono + semiesfera)", question:"Un helado está formado por un cono de 3 cm de radio y 10 cm de altura, con una bola de helado semiesférica del mismo radio encima. Calcula el volumen total del helado (cono lleno) y la superficie exterior que se ve (área lateral del cono + superficie de la semiesfera).", guideAnswer:"V_cono=30π, V_semiesfera=18π → Total=48π cm³\nÁrea visible=π·3·√(3²+10²)+2π·9≈31,6π+18π=49,6π cm²" },
-    { id:"ms37", difficulty:"hard", title:"Señal hexagonal", question:"Calcula el área de una señal de tráfico o baldosa hexagonal regular de 6 cm de lado.", guideAnswer:"Área=(3√3/2)·36≈93,53 cm²" },
-    { id:"ms38", difficulty:"hard", title:"Jardín con piscina", question:"En un jardín rectangular de 15 m de largo por 10 m de ancho se construye una piscina circular en el centro de 3 m de radio. ¿Qué superficie de césped queda libre alrededor de la piscina?", guideAnswer:"150 − π·9 ≈ 150−28,27=121,73 m²" },
-    { id:"ms39", difficulty:"hard", title:"Fachada triangular", question:"Se quiere pintar la fachada triangular de un almacén. Sabemos que el ancho total de la fachada (base) es de 16 metros y que la caída del tejado desde la cumbrera hasta el borde mide 10 metros. Si cada bote de pintura cubre 12 m², ¿cuántos botes necesitaremos comprar?", guideAnswer:"Es un triángulo isósceles. Altura=√(10²−8²)=6 m → Área=48 m² → Botes=4" }
-];
-
-// Los problemas largos se reutilizan de short (se eligen 2 al azar)
-const mathProblems = mathShort.filter(q => q.difficulty !== "easy" || true); // todos disponibles, se filtran por dificultad
 
 // ==================== UTILIDADES ====================
 function shuffleArray(arr) {
     const a = [...arr];
-    for (let i = a.length-1; i>0; i--) {
-        const j = Math.floor(Math.random()*(i+1));
-        [a[i],a[j]]=[a[j],a[i]];
+    for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
     }
     return a;
 }
-function prepareQuestion(q) {
-    if (!q.options) return q;
-    const shuffled = shuffleArray(q.options);
-    return {...q, shuffledOptions:shuffled, correctIndex:shuffled.indexOf(q.correctText)};
-}
-function pickByDifficulty(pool, count, difficulty) {
-    let available = pool.filter(item => item.difficulty === difficulty && !usedIds.has(item.id));
-    if (available.length < count) {
-        const others = pool.filter(item => !usedIds.has(item.id));
-        available = [...available, ...shuffleArray(others)];
-    }
+
+function pickProblems(difficulty, count = 8) {
+    let available = allProblems.filter(p => p.difficulty === difficulty && !usedIds.has(p.id));
     if (available.length < count) {
         usedIds.clear();
-        available = pool.filter(item => item.difficulty === difficulty);
-        if (available.length < count) available = pool;
+        available = allProblems.filter(p => p.difficulty === difficulty);
     }
     const selected = shuffleArray(available).slice(0, count);
-    selected.forEach(item => usedIds.add(item.id));
+    selected.forEach(p => usedIds.add(p.id));
     return selected;
 }
 
 // ==================== NAVEGACIÓN ====================
 function selectSubject(subj) {
-    currentSubject = subj;
     document.getElementById('subjectScreen').classList.add('hidden');
     if (subj === 'bio') {
         document.getElementById('bioUnderConstruction').classList.remove('hidden');
@@ -381,204 +466,154 @@ function startExam(diff) {
     // Apuntes solo en Fácil
     document.getElementById('formulaBox').classList.toggle('hidden', diff !== 'easy');
 
-    const diffName = {easy:'Fácil', medium:'Medio', hard:'Difícil'}[diff];
+    const diffName = { easy: 'Fácil', medium: 'Medio', hard: 'Difícil' }[diff];
     document.getElementById('examSubtitle').textContent = `Dificultad: ${diffName}`;
 
-    activeExamData.testA = pickByDifficulty(mathTestA, 5, diff).map(prepareQuestion);
-    activeExamData.testB = pickByDifficulty(mathTestB, 5, diff).map(prepareQuestion);
-    activeExamData.short = pickByDifficulty(mathShort, 3, diff);
-    activeExamData.problems = pickByDifficulty(mathShort, 2, diff); // reutilizamos el banco grande
-
+    activeProblems = pickProblems(diff, 8); // 8 problemas por examen
     renderExam();
     startTimer();
-    window.scrollTo(0,0);
+    window.scrollTo(0, 0);
 }
 
 // ==================== RENDER ====================
 function renderExam() {
-    document.getElementById('testAContainer').innerHTML = activeExamData.testA.map((q,idx) => `
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm space-y-3">
-            <p class="font-bold text-slate-800"><span class="text-emerald-600 font-extrabold mr-1">${idx+1}.</span> ${q.question}</p>
-            <div class="space-y-2 pl-2">
-                ${q.shuffledOptions.map((opt,oIdx)=>`
-                    <label class="flex items-start space-x-2.5 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
-                        <input type="radio" name="ans_${q.id}" value="${oIdx}" class="mt-0.5 text-emerald-600">
-                        <span class="text-slate-700">${opt}</span>
-                    </label>`).join('')}
+    const container = document.getElementById('problemsContainer');
+    container.innerHTML = activeProblems.map((p, idx) => {
+        const fieldsHtml = p.fields.map((label, fIdx) => `
+            <div class="flex items-center gap-3">
+                <label class="font-medium text-slate-700 min-w-[140px] text-sm">${label} =</label>
+                <input type="text" id="ans_${p.id}_${fIdx}" 
+                    class="flex-1 p-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm bg-white"
+                    placeholder="Escribe aquí...">
             </div>
-            <div id="feedback-${q.id}" class="hidden mt-3 p-3 rounded-lg text-xs font-medium"></div>
-        </div>`).join('');
+        `).join('');
 
-    document.getElementById('testBContainer').innerHTML = activeExamData.testB.map((q,idx) => `
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm space-y-3">
-            <p class="font-bold text-slate-800"><span class="text-emerald-600 font-extrabold mr-1">${idx+6}.</span> ${q.question}</p>
-            <div class="space-y-2 pl-2">
-                ${q.shuffledOptions.map((opt,oIdx)=>`
-                    <label class="flex items-start space-x-2.5 cursor-pointer p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200">
-                        <input type="radio" name="ans_${q.id}" value="${oIdx}" class="mt-0.5 text-emerald-600">
-                        <span class="text-slate-700">${opt}</span>
-                    </label>`).join('')}
+        return `
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4" id="card-${p.id}">
+            <div class="flex justify-between items-start gap-3">
+                <h3 class="font-bold text-slate-800 text-base">
+                    <span class="text-emerald-600 font-extrabold mr-2">${idx + 1}.</span>
+                    ${p.question}
+                </h3>
             </div>
-            <div id="feedback-${q.id}" class="hidden mt-3 p-3 rounded-lg text-xs font-medium"></div>
-        </div>`).join('');
-
-    document.getElementById('shortQuestionsContainer').innerHTML = activeExamData.short.map((q,idx) => `
-        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-sm">
-            <div class="flex justify-between items-start">
-                <h3 class="font-bold text-slate-800"><span class="text-emerald-600 font-extrabold mr-1">Pregunta ${idx+1}:</span> ${q.title}</h3>
-                <span class="text-xs bg-slate-200 text-slate-700 font-bold px-2 py-1 rounded">1.2 pts</span>
+            <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                ${fieldsHtml}
             </div>
-            <p class="text-slate-700 whitespace-pre-line">${q.question}</p>
-            <textarea id="userAns_${q.id}" rows="4" class="w-full p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 text-sm" placeholder="Escribe tu resolución..."></textarea>
-            <div id="rubric-${q.id}" class="hidden pt-3 border-t border-slate-200 space-y-3">
-                <div class="bg-emerald-50 p-3.5 rounded-xl border border-emerald-200 text-xs">
-                    <span class="font-extrabold text-emerald-800 block mb-1">Solución de referencia:</span>
-                    <p class="whitespace-pre-line font-mono">${q.guideAnswer}</p>
-                </div>
-                <div class="flex items-center space-x-4 bg-white p-3 rounded-xl border">
-                    <span class="text-xs font-bold">Autoevaluación:</span>
-                    <select id="score_${q.id}" class="bg-slate-100 border text-xs font-bold rounded-lg p-1.5">
-                        <option value="1.2">100% (1.2)</option>
-                        <option value="0.9">75% (0.9)</option>
-                        <option value="0.6">50% (0.6)</option>
-                        <option value="0.3">25% (0.3)</option>
-                        <option value="0.0">0% (0.0)</option>
+            <div id="rubric-${p.id}" class="hidden pt-3 border-t border-slate-200 space-y-3">
+                <div class="flex items-center space-x-4 bg-white p-3 rounded-xl border border-slate-200">
+                    <span class="text-xs font-bold text-slate-700">Autoevaluación:</span>
+                    <select id="score_${p.id}" class="bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold rounded-lg p-1.5">
+                        <option value="1.25">100% Correcto (1.25 pts)</option>
+                        <option value="0.9">75% (0.9 pts)</option>
+                        <option value="0.6">50% (0.6 pts)</option>
+                        <option value="0.3">25% (0.3 pts)</option>
+                        <option value="0.0">0% Incorrecto (0 pts)</option>
                     </select>
                 </div>
             </div>
-        </div>`).join('');
-
-    document.getElementById('problemsContainer').innerHTML = activeExamData.problems.map((q,idx) => `
-        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-sm">
-            <div class="flex justify-between items-start">
-                <h3 class="font-bold text-slate-800"><span class="text-emerald-600 font-extrabold mr-1">Problema ${idx+1}:</span> ${q.title}</h3>
-                <span class="text-xs bg-slate-200 text-slate-700 font-bold px-2 py-1 rounded">1.2 pts</span>
-            </div>
-            <p class="text-slate-700 whitespace-pre-line bg-white p-3 rounded-lg border">${q.question}</p>
-            <textarea id="userAns_${q.id}" rows="5" class="w-full p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 text-sm font-mono" placeholder="Desarrolla paso a paso..."></textarea>
-            <div id="rubric-${q.id}" class="hidden pt-3 border-t border-slate-200 space-y-3">
-                <div class="bg-emerald-50 p-3.5 rounded-xl border border-emerald-200 text-xs">
-                    <span class="font-extrabold text-emerald-800 block mb-1">Resolución de referencia:</span>
-                    <p class="whitespace-pre-line font-mono">${q.guideAnswer}</p>
-                </div>
-                <div class="flex items-center space-x-4 bg-white p-3 rounded-xl border">
-                    <span class="text-xs font-bold">Autoevaluación:</span>
-                    <select id="score_${q.id}" class="bg-slate-100 border text-xs font-bold rounded-lg p-1.5">
-                        <option value="1.2">100% (1.2)</option>
-                        <option value="0.9">75% (0.9)</option>
-                        <option value="0.6">50% (0.6)</option>
-                        <option value="0.3">25% (0.3)</option>
-                        <option value="0.0">0% (0.0)</option>
-                    </select>
-                </div>
-            </div>
-        </div>`).join('');
+        </div>`;
+    }).join('');
 }
 
-// ==================== TIMER & EVALUACIÓN ====================
+// ==================== TIMER ====================
 function startTimer() {
     clearInterval(timerInterval);
-    secondsRemaining = 50*60;
+    secondsRemaining = 50 * 60;
     updateTimerDisplay();
-    timerInterval = setInterval(()=>{
+    timerInterval = setInterval(() => {
         secondsRemaining--;
         updateTimerDisplay();
-        if (secondsRemaining<=0){ clearInterval(timerInterval); alert('¡Tiempo finalizado!'); evaluateExam(); }
-    },1000);
+        if (secondsRemaining <= 0) {
+            clearInterval(timerInterval);
+            alert('¡Tiempo finalizado!');
+            evaluateExam();
+        }
+    }, 1000);
 }
 function updateTimerDisplay() {
-    const m=Math.floor(secondsRemaining/60), s=secondsRemaining%60;
+    const m = Math.floor(secondsRemaining / 60);
+    const s = secondsRemaining % 60;
     document.getElementById('timeRemaining').textContent = `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
 }
 
+// ==================== EVALUACIÓN ====================
 function evaluateExam() {
     clearInterval(timerInterval);
-    let scoreA=0, scoreB=0;
 
-    activeExamData.testA.forEach(q=>{
-        const sel=document.querySelector(`input[name="ans_${q.id}"]:checked`);
-        const fb=document.getElementById(`feedback-${q.id}`);
-        fb.classList.remove('hidden');
-        if (sel && parseInt(sel.value)===q.correctIndex){
-            scoreA+=0.4;
-            fb.className='mt-3 p-3 rounded-lg text-xs font-medium bg-emerald-100 text-emerald-900 border border-emerald-200';
-            fb.innerHTML=`<strong>¡Correcto! (+0.4)</strong> ${q.explanation}`;
-        } else {
-            fb.className='mt-3 p-3 rounded-lg text-xs font-medium bg-rose-100 text-rose-900 border border-rose-200';
-            fb.innerHTML=`<strong>Incorrecto.</strong> Correcta: <em>${q.correctText}</em>. ${q.explanation}`;
-        }
-    });
-    activeExamData.testB.forEach(q=>{
-        const sel=document.querySelector(`input[name="ans_${q.id}"]:checked`);
-        const fb=document.getElementById(`feedback-${q.id}`);
-        fb.classList.remove('hidden');
-        if (sel && parseInt(sel.value)===q.correctIndex){
-            scoreB+=0.4;
-            fb.className='mt-3 p-3 rounded-lg text-xs font-medium bg-emerald-100 text-emerald-900 border border-emerald-200';
-            fb.innerHTML=`<strong>¡Correcto! (+0.4)</strong> ${q.explanation}`;
-        } else {
-            fb.className='mt-3 p-3 rounded-lg text-xs font-medium bg-rose-100 text-rose-900 border border-rose-200';
-            fb.innerHTML=`<strong>Incorrecto.</strong> Correcta: <em>${q.correctText}</em>. ${q.explanation}`;
-        }
+    activeProblems.forEach(p => {
+        document.getElementById(`rubric-${p.id}`).classList.remove('hidden');
     });
 
-    activeExamData.short.forEach(q=>document.getElementById(`rubric-${q.id}`).classList.remove('hidden'));
-    activeExamData.problems.forEach(q=>document.getElementById(`rubric-${q.id}`).classList.remove('hidden'));
+    const updateSelf = () => {
+        let total = 0;
+        activeProblems.forEach(p => {
+            total += parseFloat(document.getElementById(`score_${p.id}`).value) || 0;
+        });
+        // Normalizamos a 10 puntos (8 problemas × 1.25 = 10)
+        document.getElementById('finalScoreDisplay').textContent = total.toFixed(1);
 
-    const updateSelf=()=>{
-        let s=0, p=0;
-        activeExamData.short.forEach(q=>s+=parseFloat(document.getElementById(`score_${q.id}`).value));
-        activeExamData.problems.forEach(q=>p+=parseFloat(document.getElementById(`score_${q.id}`).value));
-        const total=scoreA+scoreB+s+p;
-        document.getElementById('finalScoreDisplay').textContent=total.toFixed(1);
-        document.getElementById('scoreTestA').textContent=`${scoreA.toFixed(1)} / 2.0`;
-        document.getElementById('scoreTestB').textContent=`${scoreB.toFixed(1)} / 2.0`;
-        document.getElementById('scoreShort').textContent=`${s.toFixed(1)} / 3.6`;
-        document.getElementById('scoreProblems').textContent=`${p.toFixed(1)} / 2.4`;
-        const fb=document.getElementById('gradeFeedback');
-        if(total>=9){fb.textContent='¡Excelente!';fb.className='text-sm font-bold mt-1 text-emerald-600';}
-        else if(total>=7){fb.textContent='¡Muy buen trabajo!';fb.className='text-sm font-bold mt-1 text-teal-600';}
-        else if(total>=5){fb.textContent='Aprobado. Repasa los fallos.';fb.className='text-sm font-bold mt-1 text-amber-600';}
-        else{fb.textContent='Necesitas refuerzo.';fb.className='text-sm font-bold mt-1 text-rose-600';}
+        const fb = document.getElementById('gradeFeedback');
+        if (total >= 9) { fb.textContent = '¡Excelente!'; fb.className = 'text-sm font-bold mt-1 text-emerald-600'; }
+        else if (total >= 7) { fb.textContent = '¡Muy buen trabajo!'; fb.className = 'text-sm font-bold mt-1 text-teal-600'; }
+        else if (total >= 5) { fb.textContent = 'Aprobado. Repasa los fallos.'; fb.className = 'text-sm font-bold mt-1 text-amber-600'; }
+        else { fb.textContent = 'Necesitas más práctica.'; fb.className = 'text-sm font-bold mt-1 text-rose-600'; }
     };
-    activeExamData.short.concat(activeExamData.problems).forEach(q=>{
-        document.getElementById(`score_${q.id}`).onchange=updateSelf;
+
+    activeProblems.forEach(p => {
+        document.getElementById(`score_${p.id}`).onchange = updateSelf;
     });
+
     updateSelf();
     document.getElementById('resultsBanner').classList.remove('hidden');
-    window.scrollTo({top:0,behavior:'smooth'});
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // ==================== HISTORIAL ====================
-function getScores(){ try{return JSON.parse(localStorage.getItem('examScoresV2')||'[]');}catch{return[];} }
-function saveScore(total){
-    const scores=getScores();
-    scores.unshift({subject:'math',difficulty:currentDifficulty,score:parseFloat(total.toFixed(1)),date:new Date().toLocaleString('es-ES')});
-    if(scores.length>30)scores.length=30;
-    localStorage.setItem('examScoresV2',JSON.stringify(scores));
+function getScores() {
+    try { return JSON.parse(localStorage.getItem('examScoresV3') || '[]'); }
+    catch { return []; }
 }
-function saveAndReturnHome(){
-    saveScore(parseFloat(document.getElementById('finalScoreDisplay').textContent));
+function saveScore(total) {
+    const scores = getScores();
+    scores.unshift({
+        difficulty: currentDifficulty,
+        score: parseFloat(total.toFixed(1)),
+        date: new Date().toLocaleString('es-ES')
+    });
+    if (scores.length > 30) scores.length = 30;
+    localStorage.setItem('examScoresV3', JSON.stringify(scores));
+}
+function saveAndReturnHome() {
+    const total = parseFloat(document.getElementById('finalScoreDisplay').textContent);
+    saveScore(total);
     document.getElementById('examScreen').classList.add('hidden');
     document.getElementById('subjectScreen').classList.remove('hidden');
     renderHistory();
 }
-function renderHistory(){
-    const list=document.getElementById('historyList');
-    const scores=getScores();
-    if(!scores.length){list.innerHTML='<p class="text-slate-400 italic">Aún no hay exámenes guardados.</p>';return;}
-    list.innerHTML=scores.slice(0,10).map(s=>{
-        const diff={easy:'Fácil',medium:'Medio',hard:'Difícil'}[s.difficulty]||s.difficulty;
-        const color=s.score>=7?'text-emerald-600':s.score>=5?'text-amber-600':'text-rose-600';
+function renderHistory() {
+    const list = document.getElementById('historyList');
+    const scores = getScores();
+    if (!scores.length) {
+        list.innerHTML = '<p class="text-slate-400 italic">Aún no hay exámenes guardados.</p>';
+        return;
+    }
+    list.innerHTML = scores.slice(0, 10).map(s => {
+        const diff = { easy: 'Fácil', medium: 'Medio', hard: 'Difícil' }[s.difficulty] || s.difficulty;
+        const color = s.score >= 7 ? 'text-emerald-600' : s.score >= 5 ? 'text-amber-600' : 'text-rose-600';
         return `<div class="flex justify-between items-center py-1 border-b border-slate-100 last:border-0">
             <span>Matemáticas · ${diff} · <span class="text-xs text-slate-400">${s.date}</span></span>
             <span class="font-bold ${color}">${s.score.toFixed(1)} / 10</span>
         </div>`;
     }).join('');
 }
-function clearHistory(){if(confirm('¿Borrar historial?')){localStorage.removeItem('examScoresV2');renderHistory();}}
+function clearHistory() {
+    if (confirm('¿Borrar historial?')) {
+        localStorage.removeItem('examScoresV3');
+        renderHistory();
+    }
+}
 
-window.onload=()=>renderHistory();
+window.onload = () => renderHistory();
 </script>
 </body>
 </html>
